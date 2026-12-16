@@ -302,7 +302,10 @@
     <div id="toast-container" class="fixed bottom-8 left-8 z-[60] flex flex-col gap-3 pointer-events-none"></div>
 
     <script>
-const API = 'https://artemis-backend-eso2.onrender.com';
+// Fase 1: rodando local, a API é a mesma origem; publicado no GitHub Pages,
+// aponta para o backend hospedado. O token do login vai em toda chamada.
+const API = location.hostname.endsWith('github.io') ? 'https://artemis-backend-eso2.onrender.com' : '';
+(function(){const fetchOriginal=window.fetch.bind(window);window.fetch=async function(url,opcoes){opcoes=opcoes||{};const ehApi=typeof url==='string'&&(url.startsWith(API+'/')||url.startsWith('/'));if(ehApi){const token=localStorage.getItem('artemistoken');if(token){opcoes.headers=Object.assign({},opcoes.headers,{'Authorization':'Bearer '+token});}}const resposta=await fetchOriginal(url,opcoes);if(ehApi&&typeof url==='string'&&url.endsWith('/login')&&resposta.ok){try{const dados=await resposta.clone().json();if(dados.token)localStorage.setItem('artemistoken',dados.token);}catch(e){}}if(ehApi&&resposta.status===401&&localStorage.getItem('artemistoken')){localStorage.removeItem('artemistoken');localStorage.removeItem('artemisuser');}return resposta;};})();;
 let glob = { cli:[], ave:[], est:[], prop:[], pdca:[], vis:[], ag:[], fin:[], cont:[], usu:[] };
 let usuarioLogado = null;
 let configGlobal = { nome_empresa: 'Silvestre Ambiental' };

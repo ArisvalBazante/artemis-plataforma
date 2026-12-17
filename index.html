@@ -294,7 +294,7 @@
 
 <div id="tab-pdca" class="content max-w-5xl mx-auto"><div class="bg-white dark:bg-zinc-900 p-8 rounded-3xl shadow-sm border border-zinc-200 dark:border-zinc-800 mb-8"><h3 class="text-xl font-bold text-primary dark:text-emerald-400 mb-6 flex items-center gap-2"><i class="fa-solid fa-clipboard-list"></i> Novo Plano de Ação</h3><div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4"><select id="pd_cli" class="input-modern w-full p-4 rounded-xl select-cli"></select><input type="text" id="pd_prob" placeholder="Problema Identificado" class="input-modern w-full p-4 rounded-xl"></div><div class="mb-4"><input type="text" id="pd_causa" placeholder="Causa Raiz" class="input-modern w-full p-4 rounded-xl"></div><div class="mb-4"><textarea id="pd_acao" placeholder="Ação a ser executada" class="input-modern w-full p-4 rounded-xl h-24"></textarea></div><div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6"><input type="text" id="pd_resp" placeholder="Responsável" class="input-modern w-full p-4 rounded-xl"><input type="date" id="pd_prazo" class="input-modern w-full p-4 rounded-xl"><select id="pd_status" class="input-modern w-full p-4 rounded-xl"><option value="Pendente">Pendente</option><option value="Em Andamento">Em Andamento</option><option value="Concluído">Concluído</option></select></div><button id="btn-pdca" onclick="salvarPDCA()" class="w-full bg-primary text-white font-bold py-4 rounded-xl flex justify-center items-center gap-2"><i class="fa-solid fa-check"></i> Registrar Ação</button></div><div class="flex justify-between items-center mb-4"><h3 class="text-lg font-bold text-zinc-700 dark:text-zinc-300">Acompanhamento de Melhorias</h3><div class="flex items-center gap-2"><div class="relative hidden sm:block"><i class="fa-solid fa-search absolute left-3 top-3 text-zinc-400"></i><input type="text" onkeyup="filtrarLista('pdca', this.value)" placeholder="Filtrar ações..." class="pl-9 pr-4 py-2 rounded-lg text-sm border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 focus:outline-none focus:border-primary"></div><div class="flex bg-zinc-200 dark:bg-zinc-800 p-1 rounded-lg"><button onclick="mudarView('pdca', 'grid')" id="btn-view-grid-pdca" class="px-3 py-1 text-sm font-bold rounded-md bg-white dark:bg-zinc-600 shadow-sm text-zinc-800 dark:text-white transition"><i class="fa-solid fa-border-all"></i> Cards</button><button onclick="mudarView('pdca', 'list')" id="btn-view-list-pdca" class="px-3 py-1 text-sm font-bold rounded-md text-zinc-500 hover:text-zinc-800 dark:hover:text-white transition"><i class="fa-solid fa-list"></i> Tabela</button></div></div></div><div id="lista-pdca"></div></div>
 
-<div id="tab-operacao" class="content max-w-5xl mx-auto"><button id="btn-sync" class="hidden w-full bg-accent text-white font-bold py-4 rounded-2xl mb-8 flex justify-center items-center gap-2" onclick="sincronizarOffline()"><i class="fa-solid fa-rotate"></i> Sincronizar Missões (Offline)</button><div id="container-missoes" class="mb-8"><h3 class="text-xl font-bold text-zinc-800 dark:text-white mb-4">Missões de Hoje</h3><div id="lista-missoes-pendentes" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div></div><div id="form-execucao" class="bg-white dark:bg-zinc-900 p-8 rounded-3xl shadow-sm border border-zinc-200 dark:border-zinc-800 mb-8"><div class="flex justify-between items-center mb-8"><h3 class="text-xl font-bold text-primary dark:text-emerald-400 flex items-center gap-2"><i class="fa-solid fa-rocket"></i> Check-in Operacional</h3><button onclick="limparFormOp()" class="text-sm font-bold text-zinc-400 hover:text-red-500 transition"><i class="fa-solid fa-eraser"></i> Limpar</button></div><div class="flex items-center mb-10 px-4"><div id="step-op-dot-1" class="w-10 h-10 rounded-full bg-primary text-white flex items-center justify-center font-bold shadow-md z-10">1</div><div class="flex-1 h-1.5 bg-zinc-200 dark:bg-zinc-700 mx-[-4px] relative"><div id="step-op-line-1" class="absolute top-0 left-0 h-full bg-primary w-0 transition-all duration-300"></div></div><div id="step-op-dot-2" class="w-10 h-10 rounded-full bg-zinc-200 dark:bg-zinc-700 text-zinc-500 flex items-center justify-center font-bold z-10">2</div><div class="flex-1 h-1.5 bg-zinc-200 dark:bg-zinc-700 mx-[-4px] relative"><div id="step-op-line-2" class="absolute top-0 left-0 h-full bg-primary w-0 transition-all duration-300"></div></div><div id="step-op-dot-3" class="w-10 h-10 rounded-full bg-zinc-200 dark:bg-zinc-700 text-zinc-500 flex items-center justify-center font-bold z-10">3</div></div><div id="step-op-content-1" class="space-y-6"><div><h4 class="font-bold text-zinc-700 dark:text-zinc-300 mb-3 text-sm">Dados Principais</h4><div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4"><select id="o_cli" class="input-modern w-full p-4 rounded-xl select-cli"></select><select id="o_ave" class="input-modern w-full p-4 rounded-xl select-ave"></select></div><div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4"><select id="o_metodo" class="input-modern w-full p-4 rounded-xl"><option value="Falcoaria e Armadilhamento">Metodologia: Falcoaria e Armadilhamento</option><option value="Falcoaria">Metodologia: Falcoaria</option><option value="Armadilhamento">Metodologia: Armadilhamento</option><option value="Captura Manual">Captura Manual</option><option value="Laser">Afugentamento com Laser</option></select><select id="o_praga" class="input-modern w-full p-4 rounded-xl"><option value="Pombos (Columba livia)">Alvo: Pombos</option><option value="Pardais">Alvo: Pardais</option><option value="Morcegos">Alvo: Morcegos</option></select></div><div class="grid grid-cols-3 gap-4"><div><label class="block text-xs text-zinc-500 mb-1 ml-1 font-bold">Entrada</label><input type="time" id="o_hin" class="input-modern w-full p-4 rounded-xl"></div><div><label class="block text-xs text-zinc-500 mb-1 ml-1 font-bold">Saída</label><input type="time" id="o_hout" class="input-modern w-full p-4 rounded-xl"></div><div><label class="block text-xs text-zinc-500 mb-1 ml-1 font-bold">Peso(g)</label><input type="number" id="o_peso" class="input-modern w-full p-4 rounded-xl"></div></div></div><div class="bg-zinc-50 dark:bg-zinc-800/50 p-6 rounded-2xl border border-zinc-200 dark:border-zinc-700"><h4 class="font-bold text-zinc-700 dark:text-zinc-300 mb-4 text-sm"><i class="fa-solid fa-clipboard-check text-primary"></i> Atividade Realizada</h4><div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"><label class="cb-label"><input type="checkbox" name="o_ativ" value="Inspeção" class="w-4 h-4 text-primary rounded"><span class="text-sm">Inspeção</span></label><label class="cb-label"><input type="checkbox" name="o_ativ" value="Manutenção de armadilhas" class="w-4 h-4 text-primary rounded"><span class="text-sm">Manutenção armadilhas</span></label><label class="cb-label"><input type="checkbox" name="o_ativ" value="Contagem de aves" class="w-4 h-4 text-primary rounded"><span class="text-sm">Contagem de aves</span></label><label class="cb-label"><input type="checkbox" name="o_ativ" value="Voos de afugentamento" class="w-4 h-4 text-primary rounded"><span class="text-sm">Voos de afugentamento</span></label><label class="cb-label"><input type="checkbox" name="o_ativ" value="Remoção de ninhos" class="w-4 h-4 text-primary rounded"><span class="text-sm">Remoção de ninhos</span></label><label class="cb-label"><input type="checkbox" name="o_ativ" value="Carhawk" class="w-4 h-4 text-primary rounded"><span class="text-sm">Carhawk</span></label><label class="cb-label"><input type="checkbox" name="o_ativ" value="Captura" class="w-4 h-4 text-primary rounded"><span class="text-sm">Captura</span></label><label class="cb-label"><input type="checkbox" name="o_ativ" value="Afugentamento a laser" class="w-4 h-4 text-primary rounded"><span class="text-sm">Afugent. com laser</span></label><label class="cb-label"><input type="checkbox" name="o_ativ" value="Atendimento de ocorrência" class="w-4 h-4 text-primary rounded"><span class="text-sm">Atendimento ocorrência</span></label></div><input type="text" id="o_ativ_outros" placeholder="Outros (especifique)" class="input-modern w-full p-3 rounded-xl mt-3 text-sm"></div><div class="bg-zinc-50 dark:bg-zinc-800/50 p-6 rounded-2xl border border-zinc-200 dark:border-zinc-700"><h4 class="font-bold text-zinc-700 dark:text-zinc-300 mb-4 text-sm"><i class="fa-solid fa-binoculars text-primary"></i> Comportamento das Aves Alvo</h4><div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"><label class="cb-label"><input type="checkbox" name="o_comp" value="Em pouso" class="w-4 h-4 text-primary rounded"><span class="text-sm">Em pouso</span></label><label class="cb-label"><input type="checkbox" name="o_comp" value="Se alimentando" class="w-4 h-4 text-primary rounded"><span class="text-sm">Se alimentando</span></label><label class="cb-label"><input type="checkbox" name="o_comp" value="Pernoitando" class="w-4 h-4 text-primary rounded"><span class="text-sm">Pernoitando</span></label><label class="cb-label"><input type="checkbox" name="o_comp" value="Em trânsito" class="w-4 h-4 text-primary rounded"><span class="text-sm">Em trânsito</span></label><label class="cb-label"><input type="checkbox" name="o_comp" value="Relutante" class="w-4 h-4 text-primary rounded"><span class="text-sm">Relutante ao afug.</span></label><label class="cb-label"><input type="checkbox" name="o_comp" value="Nidificando" class="w-4 h-4 text-primary rounded"><span class="text-sm">Nidificando</span></label><label class="cb-label"><input type="checkbox" name="o_comp" value="Morta" class="w-4 h-4 text-primary rounded"><span class="text-sm">Morta</span></label></div></div><div class="flex justify-end mt-6"><button type="button" onclick="mudarStepOp(2)" class="bg-zinc-800 text-white font-bold py-3 px-8 rounded-xl hover:bg-zinc-700 transition">Avançar <i class="fa-solid fa-arrow-right ml-2"></i></button></div></div><div id="step-op-content-2" class="space-y-6 hidden"><div class="grid grid-cols-1 lg:grid-cols-2 gap-6"><div class="bg-zinc-50 dark:bg-zinc-800/50 p-6 rounded-2xl border border-zinc-200 dark:border-zinc-700"><h4 class="font-bold text-zinc-700 dark:text-zinc-300 mb-4 text-sm flex items-center gap-2"><i class="fa-solid fa-net-wired text-accent"></i> Capturas</h4><div class="flex gap-3 mb-3"><div class="w-1/3"><label class="text-xs font-bold text-zinc-500 ml-1 block mb-1">Qtd</label><input type="number" id="o_cap" value="0" min="0" class="input-modern w-full p-3 rounded-xl text-center font-bold text-lg text-primary"></div><div class="w-2/3"><label class="text-xs font-bold text-zinc-500 ml-1 block mb-1">Método</label><select id="o_cap_metodo" class="input-modern w-full p-3 rounded-xl text-sm"><option value="Não houve">Não houve</option><option value="Armadilha">Armadilha</option><option value="Falcoaria">Falcoaria</option><option value="Manual">Manual</option></select></div></div></div><div class="bg-zinc-50 dark:bg-zinc-800/50 p-6 rounded-2xl border border-zinc-200 dark:border-zinc-700"><h4 class="font-bold text-zinc-700 dark:text-zinc-300 mb-4 text-sm flex items-center gap-2"><i class="fa-brands fa-pagelines text-accent"></i> Remoção de Ninhos</h4><div class="flex gap-3 mb-3"><div class="w-1/3"><label class="text-xs font-bold text-zinc-500 ml-1 block mb-1">Qtd</label><input type="number" id="o_nin" value="0" min="0" class="input-modern w-full p-3 rounded-xl text-center font-bold text-lg text-primary"></div><div class="w-2/3"><label class="text-xs font-bold text-zinc-500 ml-1 block mb-1">Localização</label><input type="text" id="o_nin_local" placeholder="Ex: Galpão 3" class="input-modern w-full p-3 rounded-xl text-sm"></div></div></div></div><div class="bg-zinc-50 dark:bg-zinc-800/50 p-6 rounded-2xl border border-zinc-200 dark:border-zinc-700"><h4 class="font-bold text-zinc-700 dark:text-zinc-300 mb-4 text-sm flex items-center gap-2"><i class="fa-solid fa-box-archive text-primary"></i> Status das Armadilhas</h4><div class="grid grid-cols-1 md:grid-cols-2 gap-4"><div><label class="text-xs font-bold text-zinc-500 ml-1 block mb-1">Condição Geral</label><select id="o_arm_status" class="input-modern w-full p-4 rounded-xl text-sm"><option value="Não avaliadas">Não avaliadas</option><option value="Ativa">Ativas e Operantes</option><option value="Inativa">Inativas</option><option value="Íntegra com violação">Íntegras, violadas</option><option value="Sem captura">Sem capturas</option></select></div><div><label class="text-xs font-bold text-zinc-500 ml-1 block mb-1">Leitor de QR Code</label><div class="flex gap-2"><input type="text" id="o_arm_qr" placeholder="Código" class="input-modern w-full p-4 rounded-xl text-sm"><button onclick="showToast('Abrindo câmera... (Requer HTTPS)')" class="bg-zinc-800 text-white p-4 rounded-xl hover:bg-zinc-700 transition w-16 flex justify-center items-center"><i class="fa-solid fa-qrcode text-lg"></i></button></div></div></div></div><div><label class="text-sm font-bold text-zinc-700 dark:text-zinc-300 ml-1 block mb-2">Total de Interações / Voos (Geral)</label><input type="number" id="o_int" value="0" min="0" class="input-modern w-full md:w-1/3 p-4 rounded-xl text-center font-bold text-2xl text-primary bg-emerald-50 dark:bg-emerald-900/20 border-emerald-200"></div><div class="flex justify-between mt-8"><button type="button" onclick="mudarStepOp(1)" class="bg-zinc-200 dark:bg-zinc-700 text-zinc-700 dark:text-zinc-300 font-bold py-3 px-8 rounded-xl transition"><i class="fa-solid fa-arrow-left mr-2"></i> Voltar</button><button type="button" onclick="mudarStepOp(3)" class="bg-zinc-800 text-white font-bold py-3 px-8 rounded-xl hover:bg-zinc-700 transition">Avançar <i class="fa-solid fa-arrow-right ml-2"></i></button></div></div><div id="step-op-content-3" class="space-y-6 hidden"><div class="bg-red-50 dark:bg-red-900/10 p-6 rounded-2xl border border-red-100 dark:border-red-900/30"><div class="flex justify-between items-center mb-4"><h4 class="font-bold text-red-700 dark:text-red-400 text-sm"><i class="fa-solid fa-triangle-exclamation"></i> Não Conformidades Encontradas</h4><select id="v_infestacao" class="input-modern p-2 rounded-lg text-xs bg-white dark:bg-zinc-800 border-red-200 w-40 font-bold text-red-700"><option value="Baixo">Infestação: Baixa</option><option value="Médio">Infestação: Média</option><option value="Alto">Infestação: Alta</option></select></div><div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"><label class="cb-label"><input type="checkbox" id="nc_residuos" class="w-4 h-4 text-red-600 rounded"><span class="text-sm">Resíduos Expostos</span></label><label class="cb-label"><input type="checkbox" id="nc_doca" class="w-4 h-4 text-red-600 rounded"><span class="text-sm">Doca Aberta</span></label><label class="cb-label"><input type="checkbox" id="nc_falha" class="w-4 h-4 text-red-600 rounded"><span class="text-sm">Falha Estrutural</span></label><label class="cb-label"><input type="checkbox" id="nc_pallets" class="w-4 h-4 text-red-600 rounded"><span class="text-sm">Pallets Mal Acondicionados</span></label><label class="cb-label"><input type="checkbox" id="nc_coletores" class="w-4 h-4 text-red-600 rounded"><span class="text-sm">Coletores Destampados</span></label><label class="cb-label"><input type="checkbox" id="nc_janelas" class="w-4 h-4 text-red-600 rounded"><span class="text-sm">Janelas Abertas</span></label><label class="cb-label"><input type="checkbox" id="nc_obras" class="w-4 h-4 text-red-600 rounded"><span class="text-sm">Obras no Local</span></label><label class="cb-label"><input type="checkbox" id="nc_area_imp" class="w-4 h-4 text-red-600 rounded"><span class="text-sm">Área Impedida</span></label><label class="cb-label"><input type="checkbox" id="nc_ninhos_nc" class="w-4 h-4 text-red-600 rounded"><span class="text-sm">Ninhos Presentes</span></label></div></div><div class="bg-blue-50 dark:bg-blue-900/10 p-6 rounded-2xl border border-blue-100 dark:border-blue-900/30"><h4 class="font-bold text-blue-700 dark:text-blue-400 mb-4 text-sm"><i class="fa-solid fa-list-check"></i> Conclusão Técnica e Recomendações</h4><div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"><label class="cb-label"><input type="checkbox" name="o_conc" value="Área controlada" class="w-4 h-4 text-blue-600 rounded"><span class="text-sm">Área controlada</span></label><label class="cb-label"><input type="checkbox" name="o_conc" value="Retorno frequente de aves" class="w-4 h-4 text-blue-600 rounded"><span class="text-sm">Retorno freq. de aves</span></label><label class="cb-label"><input type="checkbox" name="o_conc" value="Consertar falha estrutural" class="w-4 h-4 text-blue-600 rounded"><span class="text-sm">Consertar falha estrutural</span></label><label class="cb-label"><input type="checkbox" name="o_conc" value="Intensificar ações" class="w-4 h-4 text-blue-600 rounded"><span class="text-sm">Intensificar ações</span></label><label class="cb-label"><input type="checkbox" name="o_conc" value="Remoção de ninhos necessária" class="w-4 h-4 text-blue-600 rounded"><span class="text-sm">Requer remoção ninhos</span></label><label class="cb-label"><input type="checkbox" name="o_conc" value="Reforçar limpeza" class="w-4 h-4 text-blue-600 rounded"><span class="text-sm">Reforçar limpeza</span></label><label class="cb-label"><input type="checkbox" name="o_conc" value="Perigo para colaboradores/aves" class="w-4 h-4 text-blue-600 rounded"><span class="text-sm">Perigo colab./aves</span></label></div></div><textarea id="o_obs" placeholder="Observações Extras do Serviço..." class="input-modern w-full p-4 rounded-xl h-24"></textarea><div><label class="block font-bold text-zinc-700 dark:text-zinc-300 mb-2 flex items-center gap-2"><i class="fa-solid fa-camera"></i> Anexar Fotos</label><input type="file" id="v_fotos" accept="image/*" multiple class="block w-full text-sm text-zinc-500 file:mr-4 file:py-3 file:px-6 file:rounded-xl file:bg-emerald-50 file:text-emerald-700 cursor-pointer border border-zinc-200 dark:border-zinc-700 p-2"><div id="preview-fotos" class="flex gap-3 mt-4 overflow-x-auto"></div></div><div class="flex justify-between mt-8"><button type="button" onclick="mudarStepOp(2)" class="bg-zinc-200 dark:bg-zinc-700 text-zinc-700 dark:text-zinc-300 font-bold py-3 px-8 rounded-xl transition"><i class="fa-solid fa-arrow-left mr-2"></i> Voltar</button><button id="btn-visita" onclick="iniciarGPS()" class="bg-primary hover:bg-green-800 text-white font-bold py-3 px-8 rounded-xl transition shadow-lg flex items-center gap-2"><i class="fa-solid fa-location-crosshairs"></i> Finalizar (GPS)</button></div></div></div><div class="flex justify-between items-center mb-4"><h3 class="text-lg font-bold text-zinc-700 dark:text-zinc-300">Histórico de Campo</h3><div class="flex items-center gap-2"><div class="relative hidden sm:block"><i class="fa-solid fa-search absolute left-3 top-3 text-zinc-400"></i><input type="text" onkeyup="filtrarLista('visitas', this.value)" placeholder="Filtrar histórico..." class="pl-9 pr-4 py-2 rounded-lg text-sm border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 focus:outline-none focus:border-primary"></div><div class="flex bg-zinc-200 dark:bg-zinc-800 p-1 rounded-lg"><button onclick="mudarView('operacao', 'grid')" id="btn-view-grid-operacao" class="px-3 py-1 text-sm font-bold rounded-md bg-white dark:bg-zinc-600 shadow-sm text-zinc-800 dark:text-white transition"><i class="fa-solid fa-border-all"></i> Cards</button><button onclick="mudarView('operacao', 'list')" id="btn-view-list-operacao" class="px-3 py-1 text-sm font-bold rounded-md text-zinc-500 hover:text-zinc-800 dark:hover:text-white transition"><i class="fa-solid fa-list"></i> Tabela</button></div></div></div><div id="lista-visitas"></div></div>
+<div id="tab-operacao" class="content max-w-5xl mx-auto"><button id="btn-sync" class="hidden w-full bg-accent text-white font-bold py-4 rounded-2xl mb-8 flex justify-center items-center gap-2" onclick="sincronizarOffline()"><i class="fa-solid fa-rotate"></i> </button><div id="container-missoes" class="mb-8"><h3 class="text-xl font-bold text-zinc-800 dark:text-white mb-4">Missões de Hoje</h3><div id="lista-missoes-pendentes" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div></div><div id="form-execucao" class="bg-white dark:bg-zinc-900 p-8 rounded-3xl shadow-sm border border-zinc-200 dark:border-zinc-800 mb-8"><div class="flex justify-between items-center mb-8"><h3 class="text-xl font-bold text-primary dark:text-emerald-400 flex items-center gap-2"><i class="fa-solid fa-rocket"></i> Check-in Operacional</h3><button onclick="limparFormOp()" class="text-sm font-bold text-zinc-400 hover:text-red-500 transition"><i class="fa-solid fa-eraser"></i> Limpar</button></div><div class="flex items-center mb-10 px-4"><div id="step-op-dot-1" class="w-10 h-10 rounded-full bg-primary text-white flex items-center justify-center font-bold shadow-md z-10">1</div><div class="flex-1 h-1.5 bg-zinc-200 dark:bg-zinc-700 mx-[-4px] relative"><div id="step-op-line-1" class="absolute top-0 left-0 h-full bg-primary w-0 transition-all duration-300"></div></div><div id="step-op-dot-2" class="w-10 h-10 rounded-full bg-zinc-200 dark:bg-zinc-700 text-zinc-500 flex items-center justify-center font-bold z-10">2</div><div class="flex-1 h-1.5 bg-zinc-200 dark:bg-zinc-700 mx-[-4px] relative"><div id="step-op-line-2" class="absolute top-0 left-0 h-full bg-primary w-0 transition-all duration-300"></div></div><div id="step-op-dot-3" class="w-10 h-10 rounded-full bg-zinc-200 dark:bg-zinc-700 text-zinc-500 flex items-center justify-center font-bold z-10">3</div></div><div id="step-op-content-1" class="space-y-6"><div><h4 class="font-bold text-zinc-700 dark:text-zinc-300 mb-3 text-sm">Dados Principais</h4><div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4"><select id="o_cli" class="input-modern w-full p-4 rounded-xl select-cli"></select><select id="o_ave" class="input-modern w-full p-4 rounded-xl select-ave"></select></div><div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4"><select id="o_metodo" class="input-modern w-full p-4 rounded-xl"><option value="Falcoaria e Armadilhamento">Metodologia: Falcoaria e Armadilhamento</option><option value="Falcoaria">Metodologia: Falcoaria</option><option value="Armadilhamento">Metodologia: Armadilhamento</option><option value="Captura Manual">Captura Manual</option><option value="Laser">Afugentamento com Laser</option></select><select id="o_praga" class="input-modern w-full p-4 rounded-xl"><option value="Pombos (Columba livia)">Alvo: Pombos</option><option value="Pardais">Alvo: Pardais</option><option value="Morcegos">Alvo: Morcegos</option></select></div><div class="grid grid-cols-3 gap-4"><div><label class="block text-xs text-zinc-500 mb-1 ml-1 font-bold">Entrada</label><input type="time" id="o_hin" class="input-modern w-full p-4 rounded-xl"></div><div><label class="block text-xs text-zinc-500 mb-1 ml-1 font-bold">Saída</label><input type="time" id="o_hout" class="input-modern w-full p-4 rounded-xl"></div><div><label class="block text-xs text-zinc-500 mb-1 ml-1 font-bold">Peso(g)</label><input type="number" id="o_peso" class="input-modern w-full p-4 rounded-xl"></div></div></div><div class="bg-zinc-50 dark:bg-zinc-800/50 p-6 rounded-2xl border border-zinc-200 dark:border-zinc-700"><h4 class="font-bold text-zinc-700 dark:text-zinc-300 mb-4 text-sm"><i class="fa-solid fa-clipboard-check text-primary"></i> Atividade Realizada</h4><div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"><label class="cb-label"><input type="checkbox" name="o_ativ" value="Inspeção" class="w-4 h-4 text-primary rounded"><span class="text-sm">Inspeção</span></label><label class="cb-label"><input type="checkbox" name="o_ativ" value="Manutenção de armadilhas" class="w-4 h-4 text-primary rounded"><span class="text-sm">Manutenção armadilhas</span></label><label class="cb-label"><input type="checkbox" name="o_ativ" value="Contagem de aves" class="w-4 h-4 text-primary rounded"><span class="text-sm">Contagem de aves</span></label><label class="cb-label"><input type="checkbox" name="o_ativ" value="Voos de afugentamento" class="w-4 h-4 text-primary rounded"><span class="text-sm">Voos de afugentamento</span></label><label class="cb-label"><input type="checkbox" name="o_ativ" value="Remoção de ninhos" class="w-4 h-4 text-primary rounded"><span class="text-sm">Remoção de ninhos</span></label><label class="cb-label"><input type="checkbox" name="o_ativ" value="Carhawk" class="w-4 h-4 text-primary rounded"><span class="text-sm">Carhawk</span></label><label class="cb-label"><input type="checkbox" name="o_ativ" value="Captura" class="w-4 h-4 text-primary rounded"><span class="text-sm">Captura</span></label><label class="cb-label"><input type="checkbox" name="o_ativ" value="Afugentamento a laser" class="w-4 h-4 text-primary rounded"><span class="text-sm">Afugent. com laser</span></label><label class="cb-label"><input type="checkbox" name="o_ativ" value="Atendimento de ocorrência" class="w-4 h-4 text-primary rounded"><span class="text-sm">Atendimento ocorrência</span></label></div><input type="text" id="o_ativ_outros" placeholder="Outros (especifique)" class="input-modern w-full p-3 rounded-xl mt-3 text-sm"></div><div class="bg-zinc-50 dark:bg-zinc-800/50 p-6 rounded-2xl border border-zinc-200 dark:border-zinc-700"><h4 class="font-bold text-zinc-700 dark:text-zinc-300 mb-4 text-sm"><i class="fa-solid fa-binoculars text-primary"></i> Comportamento das Aves Alvo</h4><div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"><label class="cb-label"><input type="checkbox" name="o_comp" value="Em pouso" class="w-4 h-4 text-primary rounded"><span class="text-sm">Em pouso</span></label><label class="cb-label"><input type="checkbox" name="o_comp" value="Se alimentando" class="w-4 h-4 text-primary rounded"><span class="text-sm">Se alimentando</span></label><label class="cb-label"><input type="checkbox" name="o_comp" value="Pernoitando" class="w-4 h-4 text-primary rounded"><span class="text-sm">Pernoitando</span></label><label class="cb-label"><input type="checkbox" name="o_comp" value="Em trânsito" class="w-4 h-4 text-primary rounded"><span class="text-sm">Em trânsito</span></label><label class="cb-label"><input type="checkbox" name="o_comp" value="Relutante" class="w-4 h-4 text-primary rounded"><span class="text-sm">Relutante ao afug.</span></label><label class="cb-label"><input type="checkbox" name="o_comp" value="Nidificando" class="w-4 h-4 text-primary rounded"><span class="text-sm">Nidificando</span></label><label class="cb-label"><input type="checkbox" name="o_comp" value="Morta" class="w-4 h-4 text-primary rounded"><span class="text-sm">Morta</span></label></div></div><div class="flex justify-end mt-6"><button type="button" onclick="mudarStepOp(2)" class="bg-zinc-800 text-white font-bold py-3 px-8 rounded-xl hover:bg-zinc-700 transition">Avançar <i class="fa-solid fa-arrow-right ml-2"></i></button></div></div><div id="step-op-content-2" class="space-y-6 hidden"><div class="grid grid-cols-1 lg:grid-cols-2 gap-6"><div class="bg-zinc-50 dark:bg-zinc-800/50 p-6 rounded-2xl border border-zinc-200 dark:border-zinc-700"><h4 class="font-bold text-zinc-700 dark:text-zinc-300 mb-4 text-sm flex items-center gap-2"><i class="fa-solid fa-net-wired text-accent"></i> Capturas</h4><div class="flex gap-3 mb-3"><div class="w-1/3"><label class="text-xs font-bold text-zinc-500 ml-1 block mb-1">Qtd</label><input type="number" id="o_cap" value="0" min="0" class="input-modern w-full p-3 rounded-xl text-center font-bold text-lg text-primary"></div><div class="w-2/3"><label class="text-xs font-bold text-zinc-500 ml-1 block mb-1">Método</label><select id="o_cap_metodo" class="input-modern w-full p-3 rounded-xl text-sm"><option value="Não houve">Não houve</option><option value="Armadilha">Armadilha</option><option value="Falcoaria">Falcoaria</option><option value="Manual">Manual</option></select></div></div></div><div class="bg-zinc-50 dark:bg-zinc-800/50 p-6 rounded-2xl border border-zinc-200 dark:border-zinc-700"><h4 class="font-bold text-zinc-700 dark:text-zinc-300 mb-4 text-sm flex items-center gap-2"><i class="fa-brands fa-pagelines text-accent"></i> Remoção de Ninhos</h4><div class="flex gap-3 mb-3"><div class="w-1/3"><label class="text-xs font-bold text-zinc-500 ml-1 block mb-1">Qtd</label><input type="number" id="o_nin" value="0" min="0" class="input-modern w-full p-3 rounded-xl text-center font-bold text-lg text-primary"></div><div class="w-2/3"><label class="text-xs font-bold text-zinc-500 ml-1 block mb-1">Localização</label><input type="text" id="o_nin_local" placeholder="Ex: Galpão 3" class="input-modern w-full p-3 rounded-xl text-sm"></div></div></div></div><div class="bg-zinc-50 dark:bg-zinc-800/50 p-6 rounded-2xl border border-zinc-200 dark:border-zinc-700"><h4 class="font-bold text-zinc-700 dark:text-zinc-300 mb-4 text-sm flex items-center gap-2"><i class="fa-solid fa-box-archive text-primary"></i> Status das Armadilhas</h4><div class="grid grid-cols-1 md:grid-cols-2 gap-4"><div><label class="text-xs font-bold text-zinc-500 ml-1 block mb-1">Condição Geral</label><select id="o_arm_status" class="input-modern w-full p-4 rounded-xl text-sm"><option value="Não avaliadas">Não avaliadas</option><option value="Ativa">Ativas e Operantes</option><option value="Inativa">Inativas</option><option value="Íntegra com violação">Íntegras, violadas</option><option value="Sem captura">Sem capturas</option></select></div><div><label class="text-xs font-bold text-zinc-500 ml-1 block mb-1">Leitor de QR Code</label><div class="flex gap-2"><input type="text" id="o_arm_qr" placeholder="Código" class="input-modern w-full p-4 rounded-xl text-sm"><button onclick="showToast('Abrindo câmera... (Requer HTTPS)')" class="bg-zinc-800 text-white p-4 rounded-xl hover:bg-zinc-700 transition w-16 flex justify-center items-center"><i class="fa-solid fa-qrcode text-lg"></i></button></div></div></div></div><div><label class="text-sm font-bold text-zinc-700 dark:text-zinc-300 ml-1 block mb-2">Total de Interações / Voos (Geral)</label><input type="number" id="o_int" value="0" min="0" class="input-modern w-full md:w-1/3 p-4 rounded-xl text-center font-bold text-2xl text-primary bg-emerald-50 dark:bg-emerald-900/20 border-emerald-200"></div><div class="flex justify-between mt-8"><button type="button" onclick="mudarStepOp(1)" class="bg-zinc-200 dark:bg-zinc-700 text-zinc-700 dark:text-zinc-300 font-bold py-3 px-8 rounded-xl transition"><i class="fa-solid fa-arrow-left mr-2"></i> Voltar</button><button type="button" onclick="mudarStepOp(3)" class="bg-zinc-800 text-white font-bold py-3 px-8 rounded-xl hover:bg-zinc-700 transition">Avançar <i class="fa-solid fa-arrow-right ml-2"></i></button></div></div><div id="step-op-content-3" class="space-y-6 hidden"><div class="bg-red-50 dark:bg-red-900/10 p-6 rounded-2xl border border-red-100 dark:border-red-900/30"><div class="flex justify-between items-center mb-4"><h4 class="font-bold text-red-700 dark:text-red-400 text-sm"><i class="fa-solid fa-triangle-exclamation"></i> Não Conformidades Encontradas</h4><select id="v_infestacao" class="input-modern p-2 rounded-lg text-xs bg-white dark:bg-zinc-800 border-red-200 w-40 font-bold text-red-700"><option value="Baixo">Infestação: Baixa</option><option value="Médio">Infestação: Média</option><option value="Alto">Infestação: Alta</option></select></div><div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"><label class="cb-label"><input type="checkbox" id="nc_residuos" class="w-4 h-4 text-red-600 rounded"><span class="text-sm">Resíduos Expostos</span></label><label class="cb-label"><input type="checkbox" id="nc_doca" class="w-4 h-4 text-red-600 rounded"><span class="text-sm">Doca Aberta</span></label><label class="cb-label"><input type="checkbox" id="nc_falha" class="w-4 h-4 text-red-600 rounded"><span class="text-sm">Falha Estrutural</span></label><label class="cb-label"><input type="checkbox" id="nc_pallets" class="w-4 h-4 text-red-600 rounded"><span class="text-sm">Pallets Mal Acondicionados</span></label><label class="cb-label"><input type="checkbox" id="nc_coletores" class="w-4 h-4 text-red-600 rounded"><span class="text-sm">Coletores Destampados</span></label><label class="cb-label"><input type="checkbox" id="nc_janelas" class="w-4 h-4 text-red-600 rounded"><span class="text-sm">Janelas Abertas</span></label><label class="cb-label"><input type="checkbox" id="nc_obras" class="w-4 h-4 text-red-600 rounded"><span class="text-sm">Obras no Local</span></label><label class="cb-label"><input type="checkbox" id="nc_area_imp" class="w-4 h-4 text-red-600 rounded"><span class="text-sm">Área Impedida</span></label><label class="cb-label"><input type="checkbox" id="nc_ninhos_nc" class="w-4 h-4 text-red-600 rounded"><span class="text-sm">Ninhos Presentes</span></label></div></div><div class="bg-blue-50 dark:bg-blue-900/10 p-6 rounded-2xl border border-blue-100 dark:border-blue-900/30"><h4 class="font-bold text-blue-700 dark:text-blue-400 mb-4 text-sm"><i class="fa-solid fa-list-check"></i> Conclusão Técnica e Recomendações</h4><div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"><label class="cb-label"><input type="checkbox" name="o_conc" value="Área controlada" class="w-4 h-4 text-blue-600 rounded"><span class="text-sm">Área controlada</span></label><label class="cb-label"><input type="checkbox" name="o_conc" value="Retorno frequente de aves" class="w-4 h-4 text-blue-600 rounded"><span class="text-sm">Retorno freq. de aves</span></label><label class="cb-label"><input type="checkbox" name="o_conc" value="Consertar falha estrutural" class="w-4 h-4 text-blue-600 rounded"><span class="text-sm">Consertar falha estrutural</span></label><label class="cb-label"><input type="checkbox" name="o_conc" value="Intensificar ações" class="w-4 h-4 text-blue-600 rounded"><span class="text-sm">Intensificar ações</span></label><label class="cb-label"><input type="checkbox" name="o_conc" value="Remoção de ninhos necessária" class="w-4 h-4 text-blue-600 rounded"><span class="text-sm">Requer remoção ninhos</span></label><label class="cb-label"><input type="checkbox" name="o_conc" value="Reforçar limpeza" class="w-4 h-4 text-blue-600 rounded"><span class="text-sm">Reforçar limpeza</span></label><label class="cb-label"><input type="checkbox" name="o_conc" value="Perigo para colaboradores/aves" class="w-4 h-4 text-blue-600 rounded"><span class="text-sm">Perigo colab./aves</span></label></div></div><textarea id="o_obs" placeholder="Observações Extras do Serviço..." class="input-modern w-full p-4 rounded-xl h-24"></textarea><div><label class="block font-bold text-zinc-700 dark:text-zinc-300 mb-2 flex items-center gap-2"><i class="fa-solid fa-camera"></i> Anexar Fotos</label><input type="file" id="v_fotos" accept="image/*" multiple class="block w-full text-sm text-zinc-500 file:mr-4 file:py-3 file:px-6 file:rounded-xl file:bg-emerald-50 file:text-emerald-700 cursor-pointer border border-zinc-200 dark:border-zinc-700 p-2"><div id="preview-fotos" class="flex gap-3 mt-4 overflow-x-auto"></div></div><div class="flex justify-between mt-8"><button type="button" onclick="mudarStepOp(2)" class="bg-zinc-200 dark:bg-zinc-700 text-zinc-700 dark:text-zinc-300 font-bold py-3 px-8 rounded-xl transition"><i class="fa-solid fa-arrow-left mr-2"></i> Voltar</button><button id="btn-visita" onclick="iniciarGPS()" class="bg-primary hover:bg-green-800 text-white font-bold py-3 px-8 rounded-xl transition shadow-lg flex items-center gap-2"><i class="fa-solid fa-location-crosshairs"></i> Finalizar visita</button></div></div></div><div class="flex justify-between items-center mb-4"><h3 class="text-lg font-bold text-zinc-700 dark:text-zinc-300">Histórico de Campo</h3><div class="flex items-center gap-2"><div class="relative hidden sm:block"><i class="fa-solid fa-search absolute left-3 top-3 text-zinc-400"></i><input type="text" onkeyup="filtrarLista('visitas', this.value)" placeholder="Filtrar histórico..." class="pl-9 pr-4 py-2 rounded-lg text-sm border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 focus:outline-none focus:border-primary"></div><div class="flex bg-zinc-200 dark:bg-zinc-800 p-1 rounded-lg"><button onclick="mudarView('operacao', 'grid')" id="btn-view-grid-operacao" class="px-3 py-1 text-sm font-bold rounded-md bg-white dark:bg-zinc-600 shadow-sm text-zinc-800 dark:text-white transition"><i class="fa-solid fa-border-all"></i> Cards</button><button onclick="mudarView('operacao', 'list')" id="btn-view-list-operacao" class="px-3 py-1 text-sm font-bold rounded-md text-zinc-500 hover:text-zinc-800 dark:hover:text-white transition"><i class="fa-solid fa-list"></i> Tabela</button></div></div></div><div id="lista-visitas"></div></div>
 
 <div id="tab-financeiro" class="content max-w-5xl mx-auto"><div class="bg-white dark:bg-zinc-900 p-8 rounded-3xl shadow-sm border border-zinc-200 dark:border-zinc-800 mb-8"><h3 class="text-xl font-bold text-primary dark:text-emerald-400 mb-6 flex items-center gap-2"><i class="fa-solid fa-money-bill-wave"></i> Novo Lançamento</h3><div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4"><select id="f_tipo" class="input-modern w-full p-4 rounded-xl"><option value="Receita">Receita</option><option value="Despesa">Despesa</option></select><select id="f_cli" class="input-modern w-full p-4 rounded-xl select-cli"><option value="">Sem Cliente Atrelado</option></select></div><input type="text" id="f_desc" placeholder="Descrição (ex: Mensalidade, Gasolina...)" class="input-modern w-full p-4 rounded-xl mb-4"><div class="grid grid-cols-2 gap-4 mb-6"><input type="number" id="f_valor" placeholder="Valor (R$)" class="input-modern w-full p-4 rounded-xl"><input type="date" id="f_venc" class="input-modern w-full p-4 rounded-xl"></div><button id="btn-financeiro" onclick="salvarFinanceiro()" class="w-full bg-accent text-white font-bold py-4 rounded-xl flex justify-center items-center gap-2"><i class="fa-solid fa-circle-plus"></i> Salvar Lançamento</button></div><div class="flex justify-between items-center mb-4"><h3 class="text-lg font-bold text-zinc-700 dark:text-zinc-300">Extrato</h3><div class="flex items-center gap-2"><div class="relative hidden sm:block"><i class="fa-solid fa-search absolute left-3 top-3 text-zinc-400"></i><input type="text" onkeyup="filtrarLista('financeiro', this.value)" placeholder="Filtrar..." class="pl-9 pr-4 py-2 rounded-lg text-sm border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 focus:outline-none focus:border-primary"></div><div class="flex bg-zinc-200 dark:bg-zinc-800 p-1 rounded-lg"><button onclick="mudarView('financeiro', 'grid')" id="btn-view-grid-financeiro" class="px-3 py-1 text-sm font-bold rounded-md bg-white dark:bg-zinc-600 shadow-sm text-zinc-800 dark:text-white transition"><i class="fa-solid fa-border-all"></i> Cards</button><button onclick="mudarView('financeiro', 'list')" id="btn-view-list-financeiro" class="px-3 py-1 text-sm font-bold rounded-md text-zinc-500 hover:text-zinc-800 dark:hover:text-white transition"><i class="fa-solid fa-list"></i> Tabela</button></div></div></div><div id="lista-financeiro"></div></div>
 
@@ -319,10 +319,7 @@ const API = location.hostname.endsWith('github.io') ? 'https://artemis-backend-e
 let glob = { cli:[], ave:[], est:[], prop:[], pdca:[], vis:[], ag:[], fin:[], cont:[], usu:[] };
 let usuarioLogado = null;
 let configGlobal = { nome_empresa: 'Silvestre Ambiental' };
-let notificacoes = [
-  { id: 1, texto: "Contrato de Indústrias Recife S.A. vence em 15 dias" },
-  { id: 2, texto: "Hermes (Gavião) com vacinação pendente" }
-];
+let notificacoes = []; // geradas dos dados reais (ver bloco de acabamento)
 
 const nomesPerfis = { 'admin': 'Desenvolvedor', 'comercial': 'Comercial / Financeiro', 'tecnico': 'Técnico de Manejo' };
 
@@ -433,13 +430,13 @@ function salvarPDCA() { const prob = document.getElementById('pd_prob').value; i
 function salvarAgendamento() { const data = document.getElementById('ag_data').value; if(!data) { showToast("Defina uma data!", "erro"); return; } glob.ag.push({id: Date.now(), cliente: getSelectText('ag_cli'), ave: getSelectText('ag_ave'), data_agendada: data, status: "Pendente"}); salvarMemoria(); rendAg(); showToast("Missão agendada!"); document.getElementById('ag_data').value = ''; }
 function salvarFinanceiro() { const desc = document.getElementById('f_desc').value; if(!desc) { showToast("Preencha descrição e valor.", "erro"); return; } glob.fin.push({id: Date.now(), descricao: desc, cliente: getSelectText('f_cli'), valor: document.getElementById('f_valor').value, tipo: document.getElementById('f_tipo').value, status: "Pago"}); salvarMemoria(); rendFin(); showToast("Caixa atualizado!"); document.querySelectorAll('#tab-financeiro input').forEach(i => i.value = ''); }
 async function salvarContrato(){const val=document.getElementById('ct_val').value;if(!val){showToast("Informe o valor.","erro");return;}showToast("Salvando na nuvem...");const p={cliente:getSelectText('ct_cli'),servico:'Serviço Contratado',data_inicio:document.getElementById('ct_ini')?.value||null,data_fim:document.getElementById('ct_fim')?.value||null,valor_mensal:val,frequencia:document.getElementById('ct_freq')?.value||'Mensal',status:'Vigente',observacoes:''};try{const r=await fetch(`${API}/contratos`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(p)});const j=await r.json();if(j.ok){showToast("Contrato selado na nuvem!");if(!glob.cont)glob.cont=[];glob.cont.unshift(j.contrato);rendCont();document.querySelectorAll('#tab-contratos input').forEach(i=>i.value='');}else{showToast(j.msg||"Erro","erro");}}catch(e){showToast("Erro de conexão","erro");}} async function carregarContratos(){try{const r=await fetch(`${API}/contratos`);const j=await r.json();if(j.ok){glob.cont=j.contratos||[];rendCont();}}catch(e){console.error(e);}}
-function salvarUsuario() { showToast("Novo acesso concedido."); document.querySelectorAll('#tab-usuarios input').forEach(i => i.value = ''); }
-function salvarConfig() { showToast("Informações da empresa salvas."); }
+function salvarUsuario() { /* substituída no bloco de acabamento */ }
+function salvarConfig() { /* substituída no bloco de acabamento */ }
 function limparFormOp() { document.querySelectorAll('#tab-operacao input, #tab-operacao textarea').forEach(i => { if(i.type==='checkbox' || i.type==='radio') i.checked=false; else i.value=''; }); showToast("Relatório zerado."); }
 async function iniciarGPS(){showToast("Enviando para a nuvem...");const p={cliente:getSelectText('o_cli'),ave:getSelectText('o_ave'),data_visita:new Date().toISOString(),qtd_interacoes:parseInt(document.getElementById('o_int').value)||0,qtd_capturas:parseInt(document.getElementById('o_cap').value)||0,observacoes:document.getElementById('o_obs').value||''};try{const r=await fetch(`${API}/visitas`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(p)});const j=await r.json();if(j.ok){showToast("Check-in salvo na nuvem!");glob.vis.unshift(j.visita);rendVis();mudarStepOp(1);limparFormOp();}else{showToast("Erro: "+j.msg,"erro");}}catch(e){showToast("Erro de conexão","erro");}}
 function filtrarLista(tipo, termo) { if(termo.length > 2) showToast(`Pesquisando em ${tipo}...`); }
-function openSearch() { showToast("Abrindo Busca Global..."); }
-function sincronizarOffline() { showToast("Sincronizando banco local..."); }
+function openSearch() { /* substituída no bloco de acabamento */ }
+function sincronizarOffline() { showToast("Este sistema precisa de internet para salvar.", "erro"); }
 function toggleAccordion(id) { const c = document.getElementById('content-'+id); if(c) c.classList.toggle('hidden'); }
 function toggleDropdown() { document.getElementById('user-dropdown').classList.toggle('hidden'); }
 function toggleDarkMode() { document.documentElement.classList.toggle('dark'); }
@@ -545,5 +542,935 @@ async function init(){document.getElementById('tela-login').classList.add('hidde
 async function salvarRetirada(){const sel=document.getElementById('ret_item_id');const itemId=sel.value;if(!itemId){showToast("Selecione um item!","erro");return;}const opt=sel.options[sel.selectedIndex];const nomeItem=opt.getAttribute('data-nome');const catItem=opt.getAttribute('data-cat');const qtd=parseInt(document.getElementById('ret_qtd').value);const colab=document.getElementById('ret_colab').value;const motivo=document.getElementById('ret_motivo').value;if(!qtd||qtd<=0||!colab||!motivo){showToast("Preencha todos os campos e retire pelo menos 1 unidade!","erro");return;}const itemEst=glob.est.find(x=>x.id==itemId);if(itemEst&&qtd>itemEst.quantidade){showToast(`Estoque insuficiente! Só restam ${itemEst.quantidade} unidades.`,"erro");return;}showToast("Registrando e baixando estoque...");const p={item_id:itemId,nome_item:nomeItem,categoria:catItem,quantidade:qtd,colaborador:colab,motivo:motivo};try{const r=await fetch(`${API}/retiradas`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(p)});const j=await r.json();if(j.ok){showToast("Retirada salva e estoque atualizado!");if(!glob.ret)glob.ret=[];glob.ret.unshift(j.retirada);if(itemEst)itemEst.quantidade-=qtd;rendRetiradas();if(typeof rendEst==='function')rendEst();preencherSelectRetiradas();document.getElementById('ret_qtd').value='0';document.getElementById('ret_colab').value='';document.getElementById('ret_motivo').value='';gerarPdfRetiradaFinal(j.retirada,itemEst);}else{showToast("Erro: "+j.msg,"erro");}}catch(e){showToast("Erro de conexão","erro");}}
 function mudarQtdRetirada(delta){const sel=document.getElementById('ret_item_id');const itemId=sel.value;if(!itemId){showToast("Selecione um material primeiro!","info");return;}const itemEst=glob.est.find(x=>x.id==itemId);if(!itemEst)return;const max=itemEst.quantidade;const input=document.getElementById('ret_qtd');let atual=parseInt(input.value)||0;let novaQtd=atual+delta;if(novaQtd<0)novaQtd=0;if(novaQtd>max){novaQtd=max;showToast(`Limite do estoque atingido (${max} un)!`,'aviso');}input.value=novaQtd;}
 </script>
+<script>
+// ===== Acabamento: nenhuma tela finge salvar =====
+// Liga usuários, empresa, busca, notificações, anexos, compras, CSV e
+// os botões que quebravam (receituário, laudos, editar visita).
+(function () {
+  const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => (
+    { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const lerArquivoBase64 = (file) => new Promise((resolve, reject) => {
+    const r = new FileReader();
+    r.onload = () => resolve(r.result);
+    r.onerror = reject;
+    r.readAsDataURL(file);
+  });
+  async function api(rota, opcoes) {
+    const r = await fetch(`${API}${rota}`, opcoes);
+    let j = {};
+    try { j = await r.json(); } catch (e) { /* sem corpo */ }
+    return { ok: r.ok && j.ok !== false, status: r.status, j };
+  }
+  const postJson = (rota, corpo, metodo = 'POST') => api(rota, {
+    method: metodo, headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(corpo),
+  });
+
+  // ---------- CPF (dígito verificador) ----------
+  window.cpfValido = function (documento) {
+    const d = String(documento || '').replace(/\D/g, '');
+    if (!d) return true;
+    if (d.length !== 11) return d.length === 14;
+    if (/^(\d)\1{10}$/.test(d)) return false;
+    for (const pos of [9, 10]) {
+      let soma = 0;
+      for (let i = 0; i < pos; i += 1) soma += Number(d[i]) * (pos + 1 - i);
+      const resto = (soma * 10) % 11;
+      if ((resto === 10 ? 0 : resto) !== Number(d[pos])) return false;
+    }
+    return true;
+  };
+  // Cadastro e edição de cliente: valida CPF antes de enviar.
+  const salvarClienteOriginal = window.salvarCliente;
+  window.salvarCliente = async function () {
+    if (!cpfValido(document.getElementById('c_doc')?.value)) {
+      showToast('CPF inválido. Confira os números digitados.', 'erro'); return;
+    }
+    return salvarClienteOriginal();
+  };
+  const salvarEdicaoClienteOriginal = window.salvarEdicaoCliente;
+  window.salvarEdicaoCliente = async function (id) {
+    if (!cpfValido(document.getElementById('ec_doc')?.value)) {
+      showToast('CPF inválido. Confira os números digitados.', 'erro'); return;
+    }
+    return salvarEdicaoClienteOriginal(id);
+  };
+  // CNPJ e CEP também na edição de cliente (blur nos campos ec_*).
+  async function buscarCnpjEdicao() {
+    const cnpj = document.getElementById('ec_doc').value.replace(/\D/g, '');
+    if (cnpj.length !== 14) return;
+    showToast('Consultando Receita Federal...');
+    try {
+      const data = await (await fetch(`https://brasilapi.com.br/api/cnpj/v1/${cnpj}`)).json();
+      if (data.razao_social) {
+        document.getElementById('ec_nome').value = data.razao_social;
+        document.getElementById('ec_fantasia').value = data.nome_fantasia || data.razao_social;
+        document.getElementById('ec_tel').value = data.ddd_telefone_1 || '';
+        document.getElementById('ec_cep').value = data.cep || '';
+        document.getElementById('ec_logradouro').value = `${data.logradouro || ''}, ${data.numero || 'S/N'}`;
+        document.getElementById('ec_bairro').value = data.bairro || '';
+        document.getElementById('ec_cidade').value = data.municipio || '';
+        document.getElementById('ec_estado').value = data.uf || '';
+        showToast('Dados da empresa preenchidos!');
+      } else showToast('CNPJ não encontrado.', 'erro');
+    } catch (e) { showToast('Erro ao consultar CNPJ.', 'erro'); }
+  }
+  async function buscarCepEdicao() {
+    const cep = document.getElementById('ec_cep').value.replace(/\D/g, '');
+    if (cep.length !== 8) return;
+    try {
+      const data = await (await fetch(`https://brasilapi.com.br/api/cep/v2/${cep}`)).json();
+      if (data.street) {
+        document.getElementById('ec_logradouro').value = data.street;
+        document.getElementById('ec_bairro').value = data.neighborhood || '';
+        document.getElementById('ec_cidade').value = data.city || '';
+        document.getElementById('ec_estado').value = data.state || '';
+      }
+    } catch (e) { /* CEP manual continua valendo */ }
+  }
+  document.getElementById('ec_doc')?.addEventListener('blur', buscarCnpjEdicao);
+  document.getElementById('ec_cep')?.addEventListener('blur', buscarCepEdicao);
+
+  // ---------- Usuários (equipe de verdade) ----------
+  let usuarioEditandoId = null;
+  window.carregarUsuarios = async function () {
+    if (!usuarioLogado || usuarioLogado.perfil !== 'admin') return;
+    const { ok, j } = await api('/usuarios');
+    if (ok) { glob.usu = j.usuarios || []; rendUsuarios(); }
+  };
+  window.rendUsuarios = function () {
+    const c = document.getElementById('lista-usuarios');
+    if (!c) return;
+    const l = glob.usu || [];
+    if (!l.length) {
+      c.innerHTML = '<div class="p-12 text-center text-zinc-500 border-2 border-dashed border-zinc-200 dark:border-zinc-800 rounded-3xl">Nenhum usuário cadastrado.</div>';
+      return;
+    }
+    c.className = 'grid grid-cols-1 md:grid-cols-2 gap-4';
+    c.innerHTML = l.map((u) => `
+      <div class="bg-white dark:bg-zinc-900 p-5 rounded-3xl border border-zinc-200 dark:border-zinc-800 shadow-sm">
+        <div class="flex justify-between items-start gap-3">
+          <div>
+            <h4 class="font-bold text-zinc-800 dark:text-white">${esc(u.nome)}</h4>
+            <p class="text-xs text-zinc-500">${esc(u.email)}</p>
+            <span class="inline-block mt-2 text-[10px] uppercase tracking-wider font-bold text-emerald-600 bg-emerald-50 dark:bg-emerald-900/20 px-2 py-1 rounded-lg">${esc(nomesPerfis[u.perfil] || u.perfil)}</span>
+          </div>
+          <div class="flex gap-1">
+            <button onclick="editarUsuario(${u.id})" title="Editar" class="w-8 h-8 flex items-center justify-center rounded-full text-zinc-400 hover:text-blue-600 hover:bg-blue-50 dark:hover:bg-blue-900/30"><i class="fa-solid fa-pen"></i></button>
+            ${usuarioLogado && u.id !== usuarioLogado.id
+              ? `<button onclick="excluirUsuario(${u.id})" title="Excluir" class="w-8 h-8 flex items-center justify-center rounded-full text-zinc-400 hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-900/30"><i class="fa-solid fa-trash-can"></i></button>` : ''}
+          </div>
+        </div>
+      </div>`).join('');
+  };
+  window.editarUsuario = function (id) {
+    const u = (glob.usu || []).find((x) => x.id === id);
+    if (!u) return;
+    usuarioEditandoId = id;
+    document.getElementById('u_nome').value = u.nome || '';
+    document.getElementById('u_email').value = u.email || '';
+    document.getElementById('u_senha').value = '';
+    document.getElementById('u_senha').placeholder = 'Nova senha (deixe vazio para manter)';
+    document.getElementById('u_perfil').value = u.perfil || 'tecnico';
+    document.getElementById('titulo-usuario').innerHTML = '<i class="fa-solid fa-shield-halved"></i> Editar Acesso';
+    document.getElementById('btn-usuario').innerHTML = '<i class="fa-solid fa-floppy-disk"></i> Salvar Alterações';
+    document.getElementById('tab-usuarios').scrollIntoView({ behavior: 'smooth' });
+  };
+  function limparFormUsuario() {
+    usuarioEditandoId = null;
+    ['u_nome', 'u_email', 'u_senha'].forEach((id) => { document.getElementById(id).value = ''; });
+    document.getElementById('u_senha').placeholder = 'Senha';
+    document.getElementById('titulo-usuario').innerHTML = '<i class="fa-solid fa-shield-halved"></i> Gerenciar Acessos';
+    document.getElementById('btn-usuario').innerHTML = '<i class="fa-solid fa-floppy-disk"></i> Salvar Acesso';
+  }
+  window.salvarUsuario = async function () {
+    const nome = document.getElementById('u_nome').value.trim();
+    const email = document.getElementById('u_email').value.trim();
+    const senha = document.getElementById('u_senha').value;
+    const perfil = document.getElementById('u_perfil').value;
+    if (!nome || !email) { showToast('Informe nome e e-mail.', 'erro'); return; }
+    if (!usuarioEditandoId && senha.length < 8) {
+      showToast('A senha precisa ter pelo menos 8 caracteres.', 'erro'); return;
+    }
+    if (usuarioEditandoId && senha && senha.length < 8) {
+      showToast('A nova senha precisa ter pelo menos 8 caracteres.', 'erro'); return;
+    }
+    showToast(usuarioEditandoId ? 'Salvando alterações...' : 'Criando acesso...');
+    const { ok, j } = usuarioEditandoId
+      ? await postJson(`/usuarios/${usuarioEditandoId}`, { nome, email, perfil, ...(senha ? { senha } : {}) }, 'PUT')
+      : await postJson('/usuarios', { nome, email, senha, perfil });
+    if (!ok) { showToast(j.msg || 'Erro ao salvar usuário.', 'erro'); return; }
+    showToast(usuarioEditandoId ? 'Acesso atualizado!' : 'Acesso criado! E-mail de boas-vindas enviado.');
+    limparFormUsuario();
+    await carregarUsuarios();
+  };
+  window.excluirUsuario = async function (id) {
+    const u = (glob.usu || []).find((x) => x.id === id);
+    if (!confirm(`Excluir o acesso de ${u ? u.nome : 'este usuário'}?`)) return;
+    const { ok, j } = await api(`/usuarios/${id}`, { method: 'DELETE' });
+    if (!ok) { showToast(j.msg || 'Erro ao excluir.', 'erro'); return; }
+    showToast('Acesso excluído.');
+    await carregarUsuarios();
+  };
+
+  // ---------- Empresa (salva de verdade, logo nos PDFs) ----------
+  let logoEmpresaBase64 = null;
+  window.carregarEmpresa = async function () {
+    const { ok, j } = await api('/empresa');
+    if (!ok || !j.empresa) return;
+    const e = j.empresa;
+    configGlobal = { nome_empresa: e.nome || 'Silvestre Ambiental', ...e };
+    logoEmpresaBase64 = e.logo_base64 || null;
+    const set = (id, v) => { const el = document.getElementById(id); if (el) el.value = v || ''; };
+    set('cfg_nome', e.nome); set('cfg_cnpj', e.documento); set('cfg_end', e.endereco);
+    const preview = document.getElementById('preview-logo');
+    if (preview && logoEmpresaBase64) {
+      preview.src = logoEmpresaBase64;
+      preview.classList.remove('hidden');
+    }
+  };
+  document.getElementById('cfg_logo')?.addEventListener('change', async (ev) => {
+    const file = ev.target.files[0];
+    if (!file) return;
+    if (!file.type.startsWith('image/')) { showToast('A logo precisa ser uma imagem.', 'erro'); return; }
+    if (file.size > 2 * 1024 * 1024) { showToast('Logo muito grande (máximo de 2 MB).', 'erro'); return; }
+    logoEmpresaBase64 = await lerArquivoBase64(file);
+    const preview = document.getElementById('preview-logo');
+    preview.src = logoEmpresaBase64;
+    preview.classList.remove('hidden');
+  });
+  window.salvarConfig = async function () {
+    const corpo = {
+      nome: document.getElementById('cfg_nome').value.trim(),
+      documento: document.getElementById('cfg_cnpj').value.trim(),
+      endereco: document.getElementById('cfg_end').value.trim(),
+      logo_base64: logoEmpresaBase64,
+    };
+    if (!corpo.nome) { showToast('Informe o nome da empresa.', 'erro'); return; }
+    showToast('Salvando empresa...');
+    const { ok, j } = await postJson('/empresa', corpo, 'PUT');
+    if (!ok) { showToast(j.msg || 'Erro ao salvar empresa.', 'erro'); return; }
+    configGlobal = { nome_empresa: j.empresa.nome, ...j.empresa };
+    showToast('Informações da empresa salvas.');
+  };
+  // Logo no cabeçalho de todo PDF gerado (jsPDF).
+  if (window.jspdf && window.jspdf.jsPDF) {
+    const JsPdfOriginal = window.jspdf.jsPDF;
+    window.jspdf.jsPDF = function (...args) {
+      const doc = new JsPdfOriginal(...args);
+      try {
+        const logo = (configGlobal && configGlobal.logo_base64) || logoEmpresaBase64;
+        if (logo) doc.addImage(logo, undefined, 14, 6, 26, 13);
+      } catch (e) { /* logo inválida não quebra o PDF */ }
+      return doc;
+    };
+  }
+
+  // ---------- Busca global ----------
+  function garantirModalBusca() {
+    if (document.getElementById('modal-busca-global')) return;
+    const div = document.createElement('div');
+    div.id = 'modal-busca-global';
+    div.className = 'hidden fixed inset-0 z-50 bg-black/50 flex items-start justify-center p-4';
+    div.innerHTML = `
+      <div class="bg-white dark:bg-zinc-900 w-full max-w-xl rounded-3xl shadow-xl mt-16 overflow-hidden">
+        <div class="flex items-center gap-3 p-4 border-b border-zinc-200 dark:border-zinc-800">
+          <i class="fa-solid fa-magnifying-glass text-zinc-400"></i>
+          <input id="busca-global-input" type="text" placeholder="Buscar clientes, aves, propostas, contratos, estoque..."
+            class="flex-1 bg-transparent outline-none text-zinc-800 dark:text-white" oninput="buscarGlobal(this.value)">
+          <button onclick="fecharBuscaGlobal()" class="text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div id="busca-global-resultados" class="max-h-96 overflow-y-auto p-2"></div>
+      </div>`;
+    div.addEventListener('click', (e) => { if (e.target === div) fecharBuscaGlobal(); });
+    document.body.appendChild(div);
+  }
+  window.openSearch = function () {
+    garantirModalBusca();
+    document.getElementById('modal-busca-global').classList.remove('hidden');
+    const input = document.getElementById('busca-global-input');
+    input.value = '';
+    buscarGlobal('');
+    input.focus();
+  };
+  window.fecharBuscaGlobal = function () {
+    document.getElementById('modal-busca-global')?.classList.add('hidden');
+  };
+  window.irParaBusca = function (aba) { fecharBuscaGlobal(); showTab(aba); };
+  window.buscarGlobal = function (termo) {
+    const caixa = document.getElementById('busca-global-resultados');
+    if (!caixa) return;
+    const t = String(termo || '').trim().toLowerCase();
+    const fontes = [
+      ['Cliente', 'tab-clientes', glob.cli || [], (x) => [x.nome_razao_social, x.nome_fantasia, x.documento_cpf_cnpj]],
+      ['Ave', 'tab-plantel', glob.ave || [], (x) => [x.nome, x.especie, x.anilha]],
+      ['Proposta', 'tab-propostas', glob.propostas || glob.prop || [], (x) => [x.cliente, x.servico, x.status]],
+      ['Contrato', 'tab-contratos', glob.cont || [], (x) => [x.cliente, x.servico, x.status]],
+      ['Estoque', 'tab-estoque', glob.est || [], (x) => [x.item, x.categoria, x.numero_ca]],
+    ];
+    const achados = [];
+    for (const [tipo, aba, lista, campos] of fontes) {
+      for (const item of lista) {
+        const textos = campos(item).filter(Boolean).map(String);
+        if (!t || textos.join(' ').toLowerCase().includes(t)) {
+          achados.push({ tipo, aba, titulo: textos[0] || tipo, detalhe: textos.slice(1).join(' · ') });
+        }
+      }
+    }
+    caixa.innerHTML = achados.length
+      ? achados.slice(0, 30).map((a) => `
+        <button onclick="irParaBusca('${a.aba}')" class="w-full text-left p-3 rounded-xl hover:bg-zinc-100 dark:hover:bg-zinc-800 transition">
+          <span class="text-[10px] uppercase tracking-wider font-bold text-emerald-600">${esc(a.tipo)}</span>
+          <span class="block font-bold text-sm text-zinc-800 dark:text-white">${esc(a.titulo)}</span>
+          ${a.detalhe ? `<span class="block text-xs text-zinc-500">${esc(a.detalhe)}</span>` : ''}
+        </button>`).join('')
+      : '<div class="p-6 text-center text-sm text-zinc-500">Nada encontrado.</div>';
+  };
+  document.addEventListener('keydown', (e) => {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); openSearch(); }
+    if (e.key === 'Escape') fecharBuscaGlobal();
+  });
+
+  // ---------- Notificações reais (a partir dos dados) ----------
+  const notificacoesLidas = new Set();
+  function gerarNotificacoes() {
+    const lista = [];
+    const hoje = new Date(); hoje.setHours(0, 0, 0, 0);
+    const amanha = new Date(hoje); amanha.setDate(amanha.getDate() + 1);
+    const dia = (d) => { const x = new Date(d); x.setHours(0, 0, 0, 0); return x.getTime(); };
+    (glob.est || []).filter((x) => Number(x.quantidade) <= 5).forEach((x) => {
+      lista.push({ id: `estoque-${x.id}`, texto: `Estoque baixo: ${x.item} (${x.quantidade} un)` });
+    });
+    (glob.ag || []).forEach((x) => {
+      if (!x.data_agendada || /conclu|cancel/i.test(x.status || '')) return;
+      if (dia(x.data_agendada) === hoje.getTime()) {
+        lista.push({ id: `agenda-hoje-${x.id}`, texto: `Agenda de hoje: ${x.cliente || 'visita'}${x.ave ? ` com ${x.ave}` : ''}` });
+      } else if (dia(x.data_agendada) === amanha.getTime()) {
+        lista.push({ id: `agenda-amanha-${x.id}`, texto: `Agenda de amanhã: ${x.cliente || 'visita'}${x.ave ? ` com ${x.ave}` : ''}` });
+      }
+    });
+    (glob.propostas || glob.prop || [])
+      .filter((x) => /pendente/i.test(x.status || ''))
+      .forEach((x) => lista.push({ id: `proposta-${x.id}`, texto: `Proposta pendente: ${x.cliente || x.servico || ''}` }));
+    (glob.cont || []).forEach((x) => {
+      if (!x.data_fim) return;
+      const dias = Math.round((dia(x.data_fim) - hoje.getTime()) / 86400000);
+      if (dias >= 0 && dias <= 30) {
+        lista.push({ id: `contrato-${x.id}`, texto: `Contrato de ${x.cliente || ''} vence em ${dias} dia(s)` });
+      }
+    });
+    return lista.filter((n) => !notificacoesLidas.has(n.id));
+  }
+  window.renderNotificacoes = function () {
+    notificacoes = gerarNotificacoes();
+    const list = document.getElementById('notif-list');
+    const empty = document.getElementById('notif-empty');
+    const badge = document.getElementById('notif-badge');
+    if (!list) return;
+    list.innerHTML = '';
+    if (!notificacoes.length) {
+      list.classList.add('hidden'); empty.classList.remove('hidden'); badge.classList.add('scale-0');
+    } else {
+      list.classList.remove('hidden'); empty.classList.add('hidden');
+      badge.innerText = notificacoes.length; badge.classList.remove('scale-0');
+      notificacoes.forEach((n) => {
+        list.innerHTML += `<div class="p-4 border-b border-zinc-100 dark:border-zinc-700 text-sm text-zinc-700 dark:text-zinc-300"><i class="fa-solid fa-circle-exclamation text-amber-500 mr-2"></i> ${esc(n.texto)}</div>`;
+      });
+    }
+  };
+  window.limparNotificacoes = function () {
+    gerarNotificacoes().forEach((n) => notificacoesLidas.add(n.id));
+    renderNotificacoes();
+    document.getElementById('notif-dropdown').classList.add('hidden');
+    showToast('Alertas marcados como lidos nesta sessão.');
+  };
+
+  // ---------- Anexos (laudos e fotos) ----------
+  let anexoContexto = { entidade: 'prontuario', entidadeId: null };
+  function garantirModalAnexos() {
+    if (document.getElementById('modal-anexos')) return;
+    const div = document.createElement('div');
+    div.id = 'modal-anexos';
+    div.className = 'hidden fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4';
+    div.innerHTML = `
+      <div class="bg-white dark:bg-zinc-900 w-full max-w-lg rounded-3xl shadow-xl overflow-hidden">
+        <div class="flex items-center justify-between p-5 border-b border-zinc-200 dark:border-zinc-800">
+          <h3 class="font-bold text-zinc-800 dark:text-white"><i class="fa-solid fa-paperclip text-blue-500 mr-2"></i><span id="anexos-titulo">Laudos e Anexos</span></h3>
+          <button onclick="fecharAnexos()" class="text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="p-5">
+          <div id="anexos-seletor" class="mb-4"></div>
+          <div id="lista-anexos" class="space-y-2 mb-4 max-h-64 overflow-y-auto"></div>
+          <label class="block font-bold text-zinc-700 dark:text-zinc-300 mb-2 text-sm">Adicionar arquivo (PDF ou imagem, até 5 MB)</label>
+          <input type="file" id="anexo-arquivo" accept=".pdf,image/*,.txt"
+            class="block w-full text-sm text-zinc-500 file:mr-4 file:py-2 file:px-4 file:rounded-xl file:bg-emerald-50 file:text-emerald-700 cursor-pointer border border-zinc-200 dark:border-zinc-700 p-2 rounded-xl">
+          <button onclick="enviarAnexo()" class="w-full mt-4 bg-primary text-white font-bold py-3 rounded-xl">Enviar anexo</button>
+        </div>
+      </div>`;
+    div.addEventListener('click', (e) => { if (e.target === div) fecharAnexos(); });
+    document.body.appendChild(div);
+  }
+  window.fecharAnexos = function () {
+    document.getElementById('modal-anexos')?.classList.add('hidden');
+  };
+  async function listarAnexos() {
+    const caixa = document.getElementById('lista-anexos');
+    if (!anexoContexto.entidadeId) {
+      caixa.innerHTML = '<div class="text-sm text-zinc-500">Salve o registro primeiro para poder anexar arquivos.</div>';
+      return;
+    }
+    const { ok, j } = await api(`/anexos?entidade=${anexoContexto.entidade}&entidade_id=${anexoContexto.entidadeId}`);
+    if (!ok) { caixa.innerHTML = '<div class="text-sm text-red-500">Erro ao carregar anexos.</div>'; return; }
+    caixa.innerHTML = (j.anexos || []).length
+      ? j.anexos.map((a) => `
+        <div class="flex items-center justify-between gap-3 p-3 rounded-xl border border-zinc-200 dark:border-zinc-700">
+          <div class="min-w-0">
+            <span class="block font-bold text-sm text-zinc-800 dark:text-white truncate">${esc(a.nome_arquivo)}</span>
+            <span class="block text-xs text-zinc-500">${Math.max(1, Math.round(a.tamanho / 1024))} KB</span>
+          </div>
+          <div class="flex gap-1 shrink-0">
+            <button onclick="baixarAnexo(${a.id})" title="Baixar" class="w-8 h-8 flex items-center justify-center rounded-full text-zinc-400 hover:text-blue-600 hover:bg-blue-50 dark:hover:bg-blue-900/30"><i class="fa-solid fa-download"></i></button>
+            <button onclick="excluirAnexo(${a.id})" title="Excluir" class="w-8 h-8 flex items-center justify-center rounded-full text-zinc-400 hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-900/30"><i class="fa-solid fa-trash-can"></i></button>
+          </div>
+        </div>`).join('')
+      : '<div class="text-sm text-zinc-500">Nenhum anexo ainda.</div>';
+  }
+  window.abrirAnexos = function (entidade, entidadeId) {
+    garantirModalAnexos();
+    const seletor = document.getElementById('anexos-seletor');
+    if (entidade && entidadeId) {
+      anexoContexto = { entidade, entidadeId };
+      seletor.innerHTML = '';
+      document.getElementById('anexos-titulo').innerText = entidade === 'visita' ? 'Fotos e Anexos da Visita' : 'Laudos e Anexos';
+    } else {
+      // Botão do formulário do prontuário: escolhe entre os prontuários
+      // já salvos (o mais recente da ave selecionada vem primeiro).
+      const aveId = document.getElementById('pr_ave')?.value;
+      const pronts = [...(glob.prontuarios || [])]
+        .sort((a, b) => (String(b.ave_id) === String(aveId)) - (String(a.ave_id) === String(aveId)));
+      document.getElementById('anexos-titulo').innerText = 'Laudos e Anexos';
+      if (!pronts.length) {
+        anexoContexto = { entidade: 'prontuario', entidadeId: null };
+        seletor.innerHTML = '<div class="text-sm text-zinc-500">Nenhum prontuário salvo ainda. Salve o prontuário primeiro e depois anexe os laudos.</div>';
+      } else {
+        anexoContexto = { entidade: 'prontuario', entidadeId: pronts[0].id };
+        seletor.innerHTML = `
+          <label class="block font-bold text-zinc-700 dark:text-zinc-300 mb-2 text-sm">Prontuário</label>
+          <select id="anexo-prontuario" class="input-modern w-full p-3 rounded-xl" onchange="trocarProntuarioAnexo(this.value)">
+            ${pronts.map((p) => {
+              const ave = (glob.ave || []).find((a) => a.id === p.ave_id);
+              const data = p.data_consulta ? String(p.data_consulta).split('T')[0].split('-').reverse().join('/') : '';
+              return `<option value="${p.id}">${esc(ave ? ave.nome : 'Ave')} — ${esc(data)} — ${esc(p.motivo || 'Consulta')}</option>`;
+            }).join('')}
+          </select>`;
+      }
+    }
+    document.getElementById('modal-anexos').classList.remove('hidden');
+    listarAnexos();
+  };
+  window.trocarProntuarioAnexo = function (id) {
+    anexoContexto.entidadeId = Number(id);
+    listarAnexos();
+  };
+  window.enviarAnexo = async function () {
+    const input = document.getElementById('anexo-arquivo');
+    const file = input.files[0];
+    if (!anexoContexto.entidadeId) { showToast('Salve o registro primeiro.', 'erro'); return; }
+    if (!file) { showToast('Selecione um arquivo.', 'erro'); return; }
+    if (file.size > 5 * 1024 * 1024) { showToast('Arquivo muito grande (máximo de 5 MB).', 'erro'); return; }
+    showToast('Enviando anexo...');
+    const conteudo = await lerArquivoBase64(file);
+    const { ok, j } = await postJson('/anexos', {
+      entidade: anexoContexto.entidade, entidade_id: anexoContexto.entidadeId,
+      nome_arquivo: file.name, tipo_mime: file.type || 'application/octet-stream',
+      conteudo_base64: conteudo,
+    });
+    if (!ok) { showToast(j.msg || 'Erro ao enviar anexo.', 'erro'); return; }
+    input.value = '';
+    showToast('Anexo salvo!');
+    listarAnexos();
+  };
+  window.baixarAnexo = async function (id) {
+    const { ok, j } = await api(`/anexos/${id}/baixar`);
+    if (!ok) { showToast(j.msg || 'Erro ao baixar anexo.', 'erro'); return; }
+    const a = document.createElement('a');
+    a.href = `data:${j.anexo.tipo_mime};base64,${j.anexo.conteudo_base64}`;
+    a.download = j.anexo.nome_arquivo;
+    a.click();
+  };
+  window.excluirAnexo = async function (id) {
+    if (!confirm('Excluir este anexo?')) return;
+    const { ok, j } = await api(`/anexos/${id}`, { method: 'DELETE' });
+    if (!ok) { showToast(j.msg || 'Erro ao excluir anexo.', 'erro'); return; }
+    showToast('Anexo excluído.');
+    listarAnexos();
+  };
+  async function subirFotosVisita(visitaId, arquivos) {
+    const falhas = [];
+    for (const file of arquivos) {
+      if (file.size > 5 * 1024 * 1024) { falhas.push(`${file.name} (maior que 5 MB)`); continue; }
+      const conteudo = await lerArquivoBase64(file);
+      const { ok } = await postJson('/anexos', {
+        entidade: 'visita', entidade_id: visitaId, nome_arquivo: file.name,
+        tipo_mime: file.type || 'image/jpeg', conteudo_base64: conteudo,
+      });
+      if (!ok) falhas.push(file.name);
+    }
+    return falhas;
+  }
+
+  // ---------- Visita: salvar com fotos, editar, sem promessa de GPS ----------
+  window.iniciarGPS = async function () {
+    const p = {
+      cliente: getSelectText('o_cli'), ave: getSelectText('o_ave'),
+      data_visita: new Date().toISOString(),
+      qtd_interacoes: parseInt(document.getElementById('o_int').value, 10) || 0,
+      qtd_capturas: parseInt(document.getElementById('o_cap').value, 10) || 0,
+      observacoes: document.getElementById('o_obs').value || '',
+    };
+    const fotos = [...(document.getElementById('v_fotos')?.files || [])];
+    showToast('Salvando visita...');
+    const { ok, j } = await postJson('/visitas', p);
+    if (!ok) { showToast(`Erro: ${j.msg || 'não foi possível salvar.'}`, 'erro'); return; }
+    if (fotos.length) {
+      showToast(`Enviando ${fotos.length} foto(s)...`);
+      const falhas = await subirFotosVisita(j.visita.id, fotos);
+      if (falhas.length) {
+        showToast(`Visita salva, mas estas fotos NÃO subiram: ${falhas.join(', ')}`, 'erro');
+      } else showToast('Visita e fotos salvas!');
+    } else showToast('Visita salva!');
+    await carregarVisitas();
+    mudarStepOp(1);
+    limparFormOp();
+    const inputFotos = document.getElementById('v_fotos');
+    if (inputFotos) inputFotos.value = '';
+    const preview = document.getElementById('preview-fotos');
+    if (preview) preview.innerHTML = '';
+  };
+  window.carregarVisitas = async function () {
+    const { ok, j } = await api('/visitas');
+    if (ok) { glob.vis = j.visitas || []; glob.visitas = glob.vis; rendVis(); }
+  };
+  // Preview das fotos escolhidas.
+  document.getElementById('v_fotos')?.addEventListener('change', (ev) => {
+    const preview = document.getElementById('preview-fotos');
+    if (!preview) return;
+    preview.innerHTML = '';
+    [...ev.target.files].forEach((file) => {
+      const img = document.createElement('img');
+      img.className = 'h-20 w-20 object-cover rounded-xl border border-zinc-200 dark:border-zinc-700';
+      img.src = URL.createObjectURL(file);
+      preview.appendChild(img);
+    });
+  });
+  let visitaEditandoId = null;
+  function garantirModalVisita() {
+    if (document.getElementById('modal-editar-visita')) return;
+    const div = document.createElement('div');
+    div.id = 'modal-editar-visita';
+    div.className = 'hidden fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4';
+    div.innerHTML = `
+      <div class="bg-white dark:bg-zinc-900 w-full max-w-lg rounded-3xl shadow-xl p-6">
+        <h3 class="font-bold text-zinc-800 dark:text-white mb-4">Editar Visita</h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+          <input id="ev_cliente" placeholder="Cliente" class="input-modern w-full p-3 rounded-xl">
+          <input id="ev_ave" placeholder="Ave" class="input-modern w-full p-3 rounded-xl">
+          <input id="ev_data" type="datetime-local" class="input-modern w-full p-3 rounded-xl">
+          <div class="grid grid-cols-2 gap-2">
+            <input id="ev_int" type="number" placeholder="Interações" class="input-modern w-full p-3 rounded-xl">
+            <input id="ev_cap" type="number" placeholder="Capturas" class="input-modern w-full p-3 rounded-xl">
+          </div>
+        </div>
+        <textarea id="ev_obs" placeholder="Observações" class="input-modern w-full p-3 rounded-xl h-24 mb-4"></textarea>
+        <div class="flex gap-3">
+          <button onclick="fecharEditarVisita()" class="flex-1 bg-zinc-200 dark:bg-zinc-700 text-zinc-700 dark:text-zinc-300 font-bold py-3 rounded-xl">Cancelar</button>
+          <button onclick="salvarEdicaoVisita()" class="flex-1 bg-primary text-white font-bold py-3 rounded-xl">Salvar</button>
+        </div>
+      </div>`;
+    document.body.appendChild(div);
+  }
+  window.editarVisita = function (id) {
+    garantirModalVisita();
+    const v = (glob.visitas || glob.vis || []).find((x) => x.id === id);
+    if (!v) return;
+    visitaEditandoId = id;
+    document.getElementById('ev_cliente').value = v.cliente || '';
+    document.getElementById('ev_ave').value = v.ave || '';
+    document.getElementById('ev_data').value = v.data_visita ? String(v.data_visita).slice(0, 16) : '';
+    document.getElementById('ev_int').value = v.qtd_interacoes ?? 0;
+    document.getElementById('ev_cap').value = v.qtd_capturas ?? 0;
+    document.getElementById('ev_obs').value = v.observacoes || '';
+    document.getElementById('modal-editar-visita').classList.remove('hidden');
+  };
+  window.fecharEditarVisita = function () {
+    document.getElementById('modal-editar-visita')?.classList.add('hidden');
+  };
+  window.salvarEdicaoVisita = async function () {
+    const corpo = {
+      cliente: document.getElementById('ev_cliente').value,
+      ave: document.getElementById('ev_ave').value,
+      data_visita: document.getElementById('ev_data').value || null,
+      qtd_interacoes: parseInt(document.getElementById('ev_int').value, 10) || 0,
+      qtd_capturas: parseInt(document.getElementById('ev_cap').value, 10) || 0,
+      observacoes: document.getElementById('ev_obs').value,
+    };
+    const { ok, j } = await postJson(`/visitas/${visitaEditandoId}`, corpo, 'PUT');
+    if (!ok) { showToast(j.msg || 'Erro ao salvar visita.', 'erro'); return; }
+    fecharEditarVisita();
+    showToast('Visita atualizada!');
+    await carregarVisitas();
+  };
+
+  // ---------- Prontuários: lista, editar, excluir, receituário ----------
+  window.rendProntuarios = function () {
+    const c = document.getElementById('lista-prontuarios');
+    if (!c) return;
+    const l = glob.prontuarios || [];
+    c.innerHTML = l.length ? l.map((p) => {
+      const ave = (glob.ave || []).find((a) => a.id === p.ave_id);
+      const data = p.data_consulta ? String(p.data_consulta).split('T')[0].split('-').reverse().join('/') : 'Data N/A';
+      return `
+      <div class="bg-white dark:bg-zinc-900 p-5 rounded-3xl border border-zinc-200 dark:border-zinc-800 shadow-sm">
+        <div class="flex justify-between items-start gap-3">
+          <div>
+            <h4 class="font-bold text-zinc-800 dark:text-white">${esc(ave ? ave.nome : 'Ave')} — ${esc(p.motivo || 'Consulta')}</h4>
+            <p class="text-xs text-zinc-500">${esc(data)} · ${esc(p.veterinario_nome || '')}</p>
+            <p class="text-sm text-zinc-600 dark:text-zinc-300 mt-2">${esc(p.diagnostico || 'Sem diagnóstico')}</p>
+          </div>
+          <div class="flex gap-1 shrink-0">
+            <button onclick="gerarReceituarioPDF(${p.id})" title="Receituário PDF" class="w-8 h-8 flex items-center justify-center rounded-full text-zinc-400 hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-900/30"><i class="fa-solid fa-file-pdf"></i></button>
+            <button onclick="abrirAnexos('prontuario', ${p.id})" title="Laudos e anexos" class="w-8 h-8 flex items-center justify-center rounded-full text-zinc-400 hover:text-blue-600 hover:bg-blue-50 dark:hover:bg-blue-900/30"><i class="fa-solid fa-paperclip"></i></button>
+            <button onclick="editarProntuario(${p.id})" title="Editar" class="w-8 h-8 flex items-center justify-center rounded-full text-zinc-400 hover:text-blue-600 hover:bg-blue-50 dark:hover:bg-blue-900/30"><i class="fa-solid fa-pen"></i></button>
+            <button onclick="excluirProntuario(${p.id})" title="Excluir" class="w-8 h-8 flex items-center justify-center rounded-full text-zinc-400 hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-900/30"><i class="fa-solid fa-trash-can"></i></button>
+          </div>
+        </div>
+      </div>`;
+    }).join('')
+      : '<div class="p-12 text-center text-zinc-500 border-2 border-dashed border-zinc-200 dark:border-zinc-800 rounded-3xl">Nenhum prontuário registrado.</div>';
+  };
+  const carregarProntuariosOriginal = window.carregarProntuarios;
+  window.carregarProntuarios = async function () {
+    if (carregarProntuariosOriginal) await carregarProntuariosOriginal();
+    rendProntuarios();
+  };
+  let prontuarioEditandoId = null;
+  function garantirModalProntuario() {
+    if (document.getElementById('modal-editar-prontuario')) return;
+    const div = document.createElement('div');
+    div.id = 'modal-editar-prontuario';
+    div.className = 'hidden fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4';
+    div.innerHTML = `
+      <div class="bg-white dark:bg-zinc-900 w-full max-w-lg rounded-3xl shadow-xl p-6 max-h-[90vh] overflow-y-auto">
+        <h3 class="font-bold text-zinc-800 dark:text-white mb-4">Editar Prontuário</h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+          <input id="ep_motivo" placeholder="Motivo" class="input-modern w-full p-3 rounded-xl">
+          <input id="ep_data" type="date" class="input-modern w-full p-3 rounded-xl">
+          <input id="ep_peso" type="number" placeholder="Peso atual (g)" class="input-modern w-full p-3 rounded-xl">
+          <input id="ep_risco" placeholder="Risco" class="input-modern w-full p-3 rounded-xl">
+        </div>
+        <textarea id="ep_diagnostico" placeholder="Diagnóstico" class="input-modern w-full p-3 rounded-xl h-20 mb-4"></textarea>
+        <textarea id="ep_tratamento" placeholder="Tratamento" class="input-modern w-full p-3 rounded-xl h-24 mb-4"></textarea>
+        <div class="flex gap-3">
+          <button onclick="fecharEditarProntuario()" class="flex-1 bg-zinc-200 dark:bg-zinc-700 text-zinc-700 dark:text-zinc-300 font-bold py-3 rounded-xl">Cancelar</button>
+          <button onclick="salvarEdicaoProntuario()" class="flex-1 bg-primary text-white font-bold py-3 rounded-xl">Salvar</button>
+        </div>
+      </div>`;
+    document.body.appendChild(div);
+  }
+  window.editarProntuario = function (id) {
+    garantirModalProntuario();
+    const p = (glob.prontuarios || []).find((x) => x.id === id);
+    if (!p) return;
+    prontuarioEditandoId = id;
+    document.getElementById('ep_motivo').value = p.motivo || '';
+    document.getElementById('ep_data').value = p.data_consulta ? String(p.data_consulta).split('T')[0] : '';
+    document.getElementById('ep_peso').value = p.peso_atual ?? '';
+    document.getElementById('ep_risco').value = p.risco || '';
+    document.getElementById('ep_diagnostico').value = p.diagnostico || '';
+    document.getElementById('ep_tratamento').value = p.tratamento || '';
+    document.getElementById('modal-editar-prontuario').classList.remove('hidden');
+  };
+  window.fecharEditarProntuario = function () {
+    document.getElementById('modal-editar-prontuario')?.classList.add('hidden');
+  };
+  window.salvarEdicaoProntuario = async function () {
+    const corpo = {
+      motivo: document.getElementById('ep_motivo').value,
+      data_consulta: document.getElementById('ep_data').value || null,
+      peso_atual: parseInt(document.getElementById('ep_peso').value, 10) || null,
+      risco: document.getElementById('ep_risco').value,
+      diagnostico: document.getElementById('ep_diagnostico').value,
+      tratamento: document.getElementById('ep_tratamento').value,
+    };
+    const { ok, j } = await postJson(`/prontuarios/${prontuarioEditandoId}`, corpo, 'PUT');
+    if (!ok) { showToast(j.msg || 'Erro ao salvar prontuário.', 'erro'); return; }
+    fecharEditarProntuario();
+    showToast('Prontuário atualizado!');
+    await carregarProntuarios();
+  };
+  window.excluirProntuario = async function (id) {
+    if (!confirm('Excluir este prontuário?')) return;
+    const { ok, j } = await api(`/prontuarios/${id}`, { method: 'DELETE' });
+    if (!ok) { showToast(j.msg || 'Erro ao excluir prontuário.', 'erro'); return; }
+    showToast('Prontuário excluído.');
+    await carregarProntuarios();
+  };
+  window.gerarReceituarioPDF = function (id) {
+    const { jsPDF } = window.jspdf;
+    const doc = new jsPDF();
+    let p = id ? (glob.prontuarios || []).find((x) => x.id === id) : null;
+    let aveNome; let tratamento; let diagnostico; let data;
+    if (p) {
+      const ave = (glob.ave || []).find((a) => a.id === p.ave_id);
+      aveNome = ave ? ave.nome : 'Ave';
+      tratamento = p.tratamento || '';
+      diagnostico = p.diagnostico || '';
+      data = p.data_consulta ? String(p.data_consulta).split('T')[0].split('-').reverse().join('/') : '';
+    } else {
+      // Botão do formulário: usa o que está digitado na tela.
+      const sel = document.getElementById('pr_ave');
+      aveNome = sel && sel.selectedIndex >= 0 ? sel.options[sel.selectedIndex].text : 'Ave';
+      tratamento = document.getElementById('pr_tratamento')?.value || '';
+      diagnostico = document.getElementById('pr_diagnostico')?.value || '';
+      data = new Date().toLocaleDateString('pt-BR');
+    }
+    doc.setFont('helvetica', 'bold'); doc.setFontSize(20); doc.setTextColor(22, 163, 74);
+    doc.text('RECEITUÁRIO', 105, 24, { align: 'center' });
+    doc.setFontSize(10); doc.setTextColor(100);
+    doc.text(`${configGlobal.nome_empresa || 'Silvestre Ambiental'} — Plataforma Ártemis`, 105, 31, { align: 'center' });
+    doc.setTextColor(50); doc.setFontSize(12);
+    doc.text(`Paciente: ${aveNome}`, 20, 48);
+    doc.text(`Data: ${data}`, 20, 56);
+    if (usuarioLogado) doc.text(`Responsável: ${usuarioLogado.nome}`, 20, 64);
+    let y = 78;
+    if (diagnostico) {
+      doc.setFont('helvetica', 'bold'); doc.text('Diagnóstico', 20, y); y += 7;
+      doc.setFont('helvetica', 'normal');
+      const linhas = doc.splitTextToSize(diagnostico, 170);
+      doc.text(linhas, 20, y); y += linhas.length * 6 + 8;
+    }
+    doc.setFont('helvetica', 'bold'); doc.text('Prescrição / Tratamento', 20, y); y += 7;
+    doc.setFont('helvetica', 'normal');
+    doc.text(doc.splitTextToSize(tratamento || 'Sem prescrição registrada.', 170), 20, y);
+    doc.line(20, 272, 90, 272);
+    doc.setFontSize(9); doc.setTextColor(100);
+    doc.text('Assinatura do responsável', 20, 278);
+    doc.save(`receituario-${aveNome.replace(/\s+/g, '-').toLowerCase()}.pdf`);
+    showToast('Receituário gerado!');
+  };
+
+  // ---------- Estoque: devolver + compras ----------
+  window.devolverRetirada = async function (id) {
+    if (!confirm('Devolver este item ao estoque?')) return;
+    const { ok, j } = await postJson(`/retiradas/devolver/${id}`, {});
+    if (!ok) { showToast(j.msg || 'Erro ao devolver.', 'erro'); return; }
+    showToast('Item devolvido ao estoque!');
+    await carregarRetiradas();
+    await carregarEstoque();
+  };
+  const rendRetiradasOriginal = window.rendRetiradas;
+  window.rendRetiradas = function () {
+    if (rendRetiradasOriginal) rendRetiradasOriginal();
+    // Acrescenta o botão Devolver nas retiradas ainda não devolvidas.
+    const c = document.getElementById('lista-retiradas');
+    if (!c) return;
+    const cards = c.children;
+    (glob.ret || []).forEach((r, i) => {
+      const card = cards[i];
+      if (!card) return;
+      const botoes = card.querySelector('.flex.gap-2');
+      if (!botoes || botoes.querySelector('[data-devolver]')) return;
+      if (r.status === 'devolvido') {
+        const selo = document.createElement('span');
+        selo.className = 'text-[10px] uppercase font-bold text-zinc-400 px-2 py-1';
+        selo.innerText = 'Devolvido';
+        botoes.prepend(selo);
+      } else {
+        const btn = document.createElement('button');
+        btn.setAttribute('data-devolver', r.id);
+        btn.className = 'text-[10px] uppercase font-bold flex items-center gap-1 text-blue-600 hover:text-blue-700 bg-blue-50 hover:bg-blue-100 dark:bg-blue-900/30 dark:text-blue-400 dark:hover:bg-blue-900/50 px-2 py-1 rounded transition-colors';
+        btn.innerHTML = '<i class="fa-solid fa-rotate-left"></i> Devolver';
+        btn.onclick = () => devolverRetirada(r.id);
+        botoes.prepend(btn);
+      }
+    });
+  };
+  window.carregarCompras = async function () {
+    const { ok, j } = await api('/compras');
+    if (ok) { glob.compras = j.compras || []; rendCompras(); }
+    const card = document.getElementById('card-previsao');
+    if (card) card.innerText = `${(glob.compras || []).length} chegando`;
+  };
+  window.rendCompras = function () {
+    const c = document.getElementById('lista-compras');
+    if (!c) return;
+    const l = glob.compras || [];
+    const sel = document.getElementById('compra_item_id');
+    if (sel) {
+      const atual = sel.value;
+      sel.innerHTML = '<option value="">-- Item do estoque --</option>' + (glob.est || [])
+        .map((x) => `<option value="${x.id}">${esc(x.item)} (atual: ${x.quantidade} un)</option>`).join('');
+      sel.value = atual;
+    }
+    c.innerHTML = l.length ? l.map((cp) => `
+      <div class="bg-white dark:bg-zinc-900 p-4 rounded-xl border border-zinc-200 dark:border-zinc-800 flex justify-between items-center gap-3">
+        <div>
+          <h4 class="font-bold text-sm text-zinc-800 dark:text-white">${esc(cp.nome_item || 'Item')} — ${cp.quantidade} un</h4>
+          <p class="text-xs text-zinc-500">${esc(cp.fornecedor || 'Sem fornecedor')}${cp.previsao_chegada ? ` · previsão ${esc(String(cp.previsao_chegada).split('T')[0].split('-').reverse().join('/'))}` : ''}</p>
+        </div>
+        <div class="flex gap-2 shrink-0">
+          <button onclick="receberCompra(${cp.id})" class="text-[10px] uppercase font-bold text-emerald-600 bg-emerald-50 hover:bg-emerald-100 dark:bg-emerald-900/30 dark:text-emerald-400 px-2 py-1 rounded transition-colors"><i class="fa-solid fa-box-open"></i> Receber</button>
+          <button onclick="cancelarCompra(${cp.id})" class="text-[10px] uppercase font-bold text-red-500 bg-red-50 hover:bg-red-100 dark:bg-red-900/30 dark:text-red-400 px-2 py-1 rounded transition-colors">Cancelar</button>
+        </div>
+      </div>`).join('')
+      : '<div class="p-8 text-center text-zinc-500 border-2 border-dashed border-zinc-200 dark:border-zinc-800 rounded-3xl">Nenhuma compra pendente.</div>';
+  };
+  window.salvarCompra = async function () {
+    const sel = document.getElementById('compra_item_id');
+    const itemId = sel.value;
+    const qtd = parseInt(document.getElementById('compra_qtd').value, 10);
+    if (!itemId) { showToast('Selecione o item.', 'erro'); return; }
+    if (!qtd || qtd <= 0) { showToast('Informe a quantidade.', 'erro'); return; }
+    const item = (glob.est || []).find((x) => String(x.id) === String(itemId));
+    const { ok, j } = await postJson('/compras', {
+      item_id: Number(itemId), nome_item: item ? item.item : null, quantidade: qtd,
+      fornecedor: document.getElementById('compra_fornecedor').value || null,
+      previsao_chegada: document.getElementById('compra_previsao').value || null,
+    });
+    if (!ok) { showToast(j.msg || 'Erro ao registrar compra.', 'erro'); return; }
+    showToast('Compra registrada como previsão!');
+    document.getElementById('compra_qtd').value = '';
+    document.getElementById('compra_fornecedor').value = '';
+    document.getElementById('compra_previsao').value = '';
+    await carregarCompras();
+  };
+  window.receberCompra = async function (id) {
+    const { ok, j } = await postJson(`/compras/${id}/receber`, {});
+    if (!ok) { showToast(j.msg || 'Erro ao receber compra.', 'erro'); return; }
+    showToast('Compra recebida e estoque atualizado!');
+    await carregarCompras();
+    await carregarEstoque();
+  };
+  window.cancelarCompra = async function (id) {
+    if (!confirm('Cancelar esta previsão de compra?')) return;
+    const { ok, j } = await api(`/compras/${id}`, { method: 'DELETE' });
+    if (!ok) { showToast(j.msg || 'Erro ao cancelar compra.', 'erro'); return; }
+    showToast('Compra cancelada.');
+    await carregarCompras();
+  };
+
+  // ---------- CSV ----------
+  window.exportarCSV = async function (modulo) {
+    showToast('Gerando CSV...');
+    try {
+      const r = await fetch(`${API}/exportar/${modulo}.csv`);
+      if (!r.ok) { showToast('Erro ao gerar CSV.', 'erro'); return; }
+      const blob = await r.blob();
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `${modulo}.csv`;
+      a.click();
+      URL.revokeObjectURL(a.href);
+      showToast('CSV baixado!');
+    } catch (e) { showToast('Erro de conexão ao gerar CSV.', 'erro'); }
+  };
+
+
+  // Excluir visita de verdade (antes só removia da tela).
+  const deletarItemOriginal = window.deletarItem;
+  window.deletarItem = async function (tipo, id) {
+    if (tipo === 'visitas' || tipo === 'operacao') {
+      if (!confirm('Deseja excluir esta visita?')) return;
+      const { ok, j } = await api(`/visitas/${id}`, { method: 'DELETE' });
+      if (!ok) { showToast(j.msg || 'Erro ao excluir visita.', 'erro'); return; }
+      showToast('Visita excluída!');
+      await carregarVisitas();
+      return;
+    }
+    return deletarItemOriginal(tipo, id);
+  };
+
+  // ---------- Injeções de tela (mesmo visual) ----------
+  function botaoCsv(modulo) {
+    return `<button onclick="exportarCSV('${modulo}')" class="bg-zinc-100 dark:bg-zinc-800 hover:bg-zinc-200 dark:hover:bg-zinc-700 text-zinc-700 dark:text-zinc-300 px-4 py-2 rounded-xl font-bold flex items-center gap-2 transition text-sm"><i class="fa-solid fa-file-csv text-emerald-600"></i> Exportar CSV</button>`;
+  }
+  function injetar() {
+    // Sem promessa de offline/GPS: remove o botão escondido e renomeia o finalizar.
+    document.getElementById('btn-sync')?.remove();
+    const btnVisita = document.getElementById('btn-visita');
+    if (btnVisita) btnVisita.innerHTML = '<i class="fa-solid fa-check"></i> Finalizar visita';
+    // Exportar Relatório do almoxarifado: relatório diário + CSV.
+    document.querySelectorAll('button').forEach((b) => {
+      if (b.getAttribute('onclick')?.includes('modal-relatorio-almx')) {
+        b.setAttribute('onclick', 'gerarRelatorioDiarioPDF()');
+        b.innerHTML = '<i class="fa-solid fa-file-pdf text-red-500"></i> Relatório Diário PDF';
+        b.insertAdjacentHTML('afterend', botaoCsv('estoque'));
+      }
+    });
+    // Botões CSV nas listas principais.
+    [['tab-clientes', 'clientes'], ['tab-plantel', 'aves'], ['tab-propostas', 'propostas'],
+      ['tab-contratos', 'contratos'], ['tab-financeiro', 'financeiro'], ['tab-agenda', 'agenda'],
+      ['tab-operacao', 'visitas']].forEach(([tab, modulo]) => {
+      const el = document.getElementById(tab);
+      if (!el || el.querySelector(`[data-csv="${modulo}"]`)) return;
+      const barra = document.createElement('div');
+      barra.className = 'flex justify-end mb-4';
+      barra.innerHTML = botaoCsv(modulo).replace('<button', `<button data-csv="${modulo}"`);
+      el.prepend(barra);
+    });
+    // Lista de prontuários no fim do plantel.
+    const plantel = document.getElementById('tab-plantel');
+    if (plantel && !document.getElementById('lista-prontuarios')) {
+      const sec = document.createElement('div');
+      sec.className = 'mt-8';
+      sec.innerHTML = `
+        <h3 class="text-lg font-bold text-zinc-700 dark:text-zinc-300 mb-4">Prontuários Registrados</h3>
+        <div id="lista-prontuarios" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>`;
+      plantel.appendChild(sec);
+    }
+    // Compras/previsões no almoxarifado.
+    const almx = document.getElementById('almx-page-dash');
+    if (almx && !document.getElementById('lista-compras')) {
+      const sec = document.createElement('div');
+      sec.className = 'bg-white dark:bg-zinc-900 p-8 rounded-3xl shadow-sm border border-zinc-200 dark:border-zinc-800 mb-8';
+      sec.innerHTML = `
+        <h3 class="text-xl font-bold text-primary dark:text-emerald-400 flex items-center gap-2 mb-6"><i class="fa-solid fa-truck-fast"></i> Compras e Previsões</h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+          <select id="compra_item_id" class="input-modern w-full p-4 rounded-xl"></select>
+          <input type="number" id="compra_qtd" placeholder="Quantidade" class="input-modern w-full p-4 rounded-xl">
+          <input type="text" id="compra_fornecedor" placeholder="Fornecedor" class="input-modern w-full p-4 rounded-xl">
+          <input type="date" id="compra_previsao" class="input-modern w-full p-4 rounded-xl">
+        </div>
+        <button onclick="salvarCompra()" class="w-full bg-primary text-white font-bold py-4 rounded-xl flex justify-center items-center gap-2 mb-6"><i class="fa-solid fa-plus"></i> Registrar Previsão</button>
+        <div id="lista-compras" class="space-y-3"></div>`;
+      almx.appendChild(sec);
+    }
+  }
+  injetar();
+
+  // Ao entrar: carrega usuários (admin), empresa, compras e notificações reais.
+  const initOriginal = window.init;
+  window.init = async function () {
+    await initOriginal();
+    injetar();
+    await carregarEmpresa();
+    await carregarUsuarios();
+    await carregarCompras();
+    rendProntuarios();
+    renderNotificacoes();
+  };
+  // Trocar de aba recarrega o que a aba mostra de verdade.
+  const showTabOriginal = window.showTab;
+  window.showTab = function (id) {
+    showTabOriginal(id);
+    if (id === 'tab-usuarios') carregarUsuarios();
+    if (id === 'tab-config') carregarEmpresa();
+    if (id === 'tab-estoque') { carregarCompras(); rendRetiradas(); }
+    if (id === 'tab-plantel') rendProntuarios();
+    renderNotificacoes();
+  };
+})();
+</script>
+
 </body>
 </html>

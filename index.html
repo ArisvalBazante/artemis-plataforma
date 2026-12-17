@@ -85,18 +85,19 @@
             </div>
 
             <nav class="flex-1 px-4 py-6 overflow-y-auto space-y-1" id="sidebar-menu">
-                <div onclick="showTab('tab-dashboard')" id="btn-tab-dashboard" class="aba-menu admin comercial sidebar-link flex items-center gap-4 px-6 py-4 rounded-3xl cursor-pointer text-zinc-700 dark:text-zinc-300"><i class="fa-solid fa-chart-column w-5 h-5 text-center shrink-0"></i><span class="font-medium menu-text transition-opacity">Painel de Controle</span></div>
-                <div onclick="showTab('tab-operacao')" id="btn-tab-operacao" class="aba-menu admin tecnico sidebar-link flex items-center gap-4 px-6 py-4 rounded-3xl cursor-pointer text-zinc-700 dark:text-zinc-300"><i class="fa-solid fa-location-dot w-5 h-5 text-center shrink-0"></i><span class="font-medium menu-text transition-opacity">Operação (Campo)</span></div>
-                <div onclick="showTab('tab-agenda')" id="btn-tab-agenda" class="aba-menu admin comercial sidebar-link flex items-center gap-4 px-6 py-4 rounded-3xl cursor-pointer text-zinc-700 dark:text-zinc-300"><i class="fa-solid fa-calendar-days w-5 h-5 text-center shrink-0"></i><span class="font-medium menu-text transition-opacity">Agenda</span></div>
-                <div onclick="showTab('tab-pdca')" id="btn-tab-pdca" class="aba-menu admin comercial sidebar-link flex items-center gap-4 px-6 py-4 rounded-3xl cursor-pointer text-zinc-700 dark:text-zinc-300"><i class="fa-solid fa-clipboard-list w-5 h-5 text-center shrink-0"></i><span class="font-medium menu-text transition-opacity">Planos de Ação</span></div>
-                <div onclick="showTab('tab-propostas')" id="btn-tab-propostas" class="aba-menu admin comercial sidebar-link flex items-center gap-4 px-6 py-4 rounded-3xl cursor-pointer text-zinc-700 dark:text-zinc-300"><i class="fa-solid fa-briefcase w-5 h-5 text-center shrink-0"></i><span class="font-medium menu-text transition-opacity">Propostas Comerciais</span></div>
-                <div onclick="showTab('tab-clientes')" id="btn-tab-clientes" class="aba-menu admin comercial sidebar-link flex items-center gap-4 px-6 py-4 rounded-3xl cursor-pointer text-zinc-700 dark:text-zinc-300"><i class="fa-solid fa-users w-5 h-5 text-center shrink-0"></i><span class="font-medium menu-text transition-opacity">Clientes</span></div>
-                <div onclick="showTab('tab-contratos')" id="btn-tab-contratos" class="aba-menu admin comercial sidebar-link flex items-center gap-4 px-6 py-4 rounded-3xl cursor-pointer text-zinc-700 dark:text-zinc-300"><i class="fa-solid fa-file-signature w-5 h-5 text-center shrink-0"></i><span class="font-medium menu-text transition-opacity">Contratos</span></div>
-                <div onclick="showTab('tab-financeiro')" id="btn-tab-financeiro" class="aba-menu admin comercial sidebar-link flex items-center gap-4 px-6 py-4 rounded-3xl cursor-pointer text-zinc-700 dark:text-zinc-300"><i class="fa-solid fa-money-bill-wave w-5 h-5 text-center shrink-0"></i><span class="font-medium menu-text transition-opacity">Financeiro</span></div>
-                <div onclick="showTab('tab-plantel')" id="btn-tab-plantel" class="aba-menu admin tecnico comercial sidebar-link flex items-center gap-4 px-6 py-4 rounded-3xl cursor-pointer text-zinc-700 dark:text-zinc-300"><i class="fa-solid fa-feather w-5 h-5 text-center shrink-0"></i><span class="font-medium menu-text transition-opacity">Plantel de Aves</span></div>
-                <div onclick="showTab('tab-estoque')" id="btn-tab-estoque" class="aba-menu admin tecnico comercial sidebar-link flex items-center gap-4 px-6 py-4 rounded-xl text-zinc-500 hover:text-zinc-800 dark:hover:text-zinc-100 transition-colors cursor-pointer"><i class="fa-solid fa-boxes-stacked w-5 text-center"></i> Almoxarifado</div>
-                <div onclick="showTab('tab-usuarios')" id="btn-tab-usuarios" class="aba-menu admin sidebar-link flex items-center gap-4 px-6 py-4 rounded-3xl cursor-pointer text-zinc-700 dark:text-zinc-300"><i class="fa-solid fa-shield-halved w-5 h-5 text-center shrink-0"></i><span class="font-medium menu-text transition-opacity">Acessos</span></div>
-                <div onclick="showTab('tab-config')" id="btn-tab-config" class="aba-menu admin sidebar-link flex items-center gap-4 px-6 py-4 rounded-3xl cursor-pointer text-zinc-700 dark:text-zinc-300"><i class="fa-solid fa-gear w-5 h-5 text-center shrink-0"></i><span class="font-medium menu-text transition-opacity">Configurações</span></div>
+                <div onclick="showTab('tab-dashboard')" id="btn-tab-dashboard" class="aba-menu adm sidebar-link flex items-center gap-4 px-6 py-4 rounded-3xl cursor-pointer text-zinc-700 dark:text-zinc-300"><i class="fa-solid fa-chart-column w-5 h-5 text-center shrink-0"></i><span class="font-medium menu-text transition-opacity">Painel de Controle</span></div>
+                <div onclick="showTab('tab-operacao')" id="btn-tab-operacao" class="aba-menu adm supervisao operacional falcoeiro sidebar-link flex items-center gap-4 px-6 py-4 rounded-3xl cursor-pointer text-zinc-700 dark:text-zinc-300"><i class="fa-solid fa-location-dot w-5 h-5 text-center shrink-0"></i><span class="font-medium menu-text transition-opacity">Operação (Campo)</span></div>
+                <div onclick="showTab('tab-agenda')" id="btn-tab-agenda" class="aba-menu adm supervisao sidebar-link flex items-center gap-4 px-6 py-4 rounded-3xl cursor-pointer text-zinc-700 dark:text-zinc-300"><i class="fa-solid fa-calendar-days w-5 h-5 text-center shrink-0"></i><span class="font-medium menu-text transition-opacity">Agenda</span></div>
+                <div onclick="showTab('tab-pdca')" id="btn-tab-pdca" class="aba-menu adm supervisao sidebar-link flex items-center gap-4 px-6 py-4 rounded-3xl cursor-pointer text-zinc-700 dark:text-zinc-300"><i class="fa-solid fa-clipboard-list w-5 h-5 text-center shrink-0"></i><span class="font-medium menu-text transition-opacity">Planos de Ação</span></div>
+                <div onclick="showTab('tab-propostas')" id="btn-tab-propostas" class="aba-menu adm sidebar-link flex items-center gap-4 px-6 py-4 rounded-3xl cursor-pointer text-zinc-700 dark:text-zinc-300"><i class="fa-solid fa-briefcase w-5 h-5 text-center shrink-0"></i><span class="font-medium menu-text transition-opacity">Propostas Comerciais</span></div>
+                <div onclick="showTab('tab-clientes')" id="btn-tab-clientes" class="aba-menu adm sidebar-link flex items-center gap-4 px-6 py-4 rounded-3xl cursor-pointer text-zinc-700 dark:text-zinc-300"><i class="fa-solid fa-users w-5 h-5 text-center shrink-0"></i><span class="font-medium menu-text transition-opacity">Clientes</span></div>
+                <div onclick="showTab('tab-contratos')" id="btn-tab-contratos" class="aba-menu adm sidebar-link flex items-center gap-4 px-6 py-4 rounded-3xl cursor-pointer text-zinc-700 dark:text-zinc-300"><i class="fa-solid fa-file-signature w-5 h-5 text-center shrink-0"></i><span class="font-medium menu-text transition-opacity">Contratos</span></div>
+                <div onclick="showTab('tab-financeiro')" id="btn-tab-financeiro" class="aba-menu adm sidebar-link flex items-center gap-4 px-6 py-4 rounded-3xl cursor-pointer text-zinc-700 dark:text-zinc-300"><i class="fa-solid fa-money-bill-wave w-5 h-5 text-center shrink-0"></i><span class="font-medium menu-text transition-opacity">Financeiro</span></div>
+                <div onclick="showTab('tab-plantel')" id="btn-tab-plantel" class="aba-menu adm falcoeiro veterinaria sidebar-link flex items-center gap-4 px-6 py-4 rounded-3xl cursor-pointer text-zinc-700 dark:text-zinc-300"><i class="fa-solid fa-feather w-5 h-5 text-center shrink-0"></i><span class="font-medium menu-text transition-opacity">Plantel de Aves</span></div>
+                <div onclick="showTab('tab-estoque')" id="btn-tab-estoque" class="aba-menu adm supervisao sidebar-link flex items-center gap-4 px-6 py-4 rounded-xl text-zinc-500 hover:text-zinc-800 dark:hover:text-zinc-100 transition-colors cursor-pointer"><i class="fa-solid fa-boxes-stacked w-5 text-center"></i> Almoxarifado</div>
+                <div onclick="showTab('tab-cliente')" id="btn-tab-cliente" class="aba-menu adm cliente sidebar-link flex items-center gap-4 px-6 py-4 rounded-3xl cursor-pointer text-zinc-700 dark:text-zinc-300"><i class="fa-solid fa-chart-line w-5 h-5 text-center shrink-0"></i><span class="font-medium menu-text transition-opacity">Relatórios do Cliente</span></div>
+                <div onclick="showTab('tab-usuarios')" id="btn-tab-usuarios" class="aba-menu adm sidebar-link flex items-center gap-4 px-6 py-4 rounded-3xl cursor-pointer text-zinc-700 dark:text-zinc-300"><i class="fa-solid fa-shield-halved w-5 h-5 text-center shrink-0"></i><span class="font-medium menu-text transition-opacity">Acessos</span></div>
+                <div onclick="showTab('tab-config')" id="btn-tab-config" class="aba-menu adm sidebar-link flex items-center gap-4 px-6 py-4 rounded-3xl cursor-pointer text-zinc-700 dark:text-zinc-300"><i class="fa-solid fa-gear w-5 h-5 text-center shrink-0"></i><span class="font-medium menu-text transition-opacity">Configurações</span></div>
             </nav>
         </div>
 
@@ -1469,6 +1470,785 @@ function mudarQtdRetirada(delta){const sel=document.getElementById('ret_item_id'
     if (id === 'tab-plantel') rendProntuarios();
     renderNotificacoes();
   };
+})();
+</script>
+
+<script>
+// ===== Grupo ARTEMIS + SimplesVet: perfis, clínica, cliente e relatórios =====
+(function () {
+  const esc2 = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const hojeISO = () => new Date().toISOString().slice(0, 10);
+  const mesISO = () => new Date().toISOString().slice(0, 7);
+  const dataBR = (v) => v ? String(v).slice(0, 10).split('-').reverse().join('/') : '—';
+  async function api2(rota, opcoes) {
+    const r = await fetch(`${API}${rota}`, opcoes);
+    let j = {};
+    try { j = await r.json(); } catch { /* sem corpo */ }
+    return { ok: r.ok, status: r.status, j };
+  }
+  const post2 = (rota, corpo, metodo = 'POST') => api2(rota, {
+    method: metodo, headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(corpo || {}),
+  });
+  const perfil = () => (usuarioLogado && usuarioLogado.perfil) || '';
+  const ehAdm2 = () => perfil() === 'adm';
+  const podeClinica = () => ['adm', 'veterinaria'].includes(perfil());
+
+  Object.assign(nomesPerfis, {
+    adm: 'ADM', supervisao: 'Supervisão', operacional: 'Operacional',
+    falcoeiro: 'Falcoeiro', veterinaria: 'Veterinária', cliente: 'Cliente',
+    admin: 'ADM', tecnico: 'Falcoeiro', comercial: 'Supervisão',
+  });
+
+  const ABAS_POR_PERFIL = {
+    adm: ['tab-dashboard', 'tab-operacao', 'tab-agenda', 'tab-pdca', 'tab-propostas',
+      'tab-clientes', 'tab-contratos', 'tab-financeiro', 'tab-plantel', 'tab-estoque',
+      'tab-cliente', 'tab-usuarios', 'tab-config', 'tab-perfil'],
+    supervisao: ['tab-operacao', 'tab-agenda', 'tab-pdca', 'tab-estoque', 'tab-perfil'],
+    operacional: ['tab-operacao', 'tab-perfil'],
+    falcoeiro: ['tab-operacao', 'tab-plantel', 'tab-perfil'],
+    veterinaria: ['tab-plantel', 'tab-perfil'],
+    cliente: ['tab-cliente', 'tab-perfil'],
+  };
+  const CLASSES_MENU = {
+    'btn-tab-dashboard': 'adm', 'btn-tab-operacao': 'adm supervisao operacional falcoeiro',
+    'btn-tab-agenda': 'adm supervisao', 'btn-tab-pdca': 'adm supervisao',
+    'btn-tab-propostas': 'adm', 'btn-tab-clientes': 'adm', 'btn-tab-contratos': 'adm',
+    'btn-tab-financeiro': 'adm', 'btn-tab-plantel': 'adm falcoeiro veterinaria',
+    'btn-tab-estoque': 'adm supervisao', 'btn-tab-usuarios': 'adm', 'btn-tab-config': 'adm',
+  };
+
+  function injetarCliente() {
+    const nav = document.getElementById('sidebar-menu');
+    if (nav && !document.getElementById('btn-tab-cliente')) {
+      const btn = document.createElement('div');
+      btn.id = 'btn-tab-cliente';
+      btn.className = 'aba-menu adm cliente sidebar-link flex items-center gap-4 px-6 py-4 rounded-3xl cursor-pointer text-zinc-700 dark:text-zinc-300';
+      btn.setAttribute('onclick', "showTab('tab-cliente')");
+      btn.innerHTML = '<i class="fa-solid fa-chart-line w-5 h-5 text-center shrink-0"></i><span class="font-medium menu-text transition-opacity">Relatórios do Cliente</span>';
+      nav.insertBefore(btn, document.getElementById('btn-tab-usuarios'));
+    }
+    if (!document.getElementById('tab-cliente')) {
+      const pai = document.getElementById('tab-dashboard')?.parentElement;
+      if (!pai) return;
+      const sec = document.createElement('div');
+      sec.id = 'tab-cliente';
+      sec.className = 'content max-w-5xl mx-auto';
+      sec.innerHTML = `
+        <div class="bg-white dark:bg-zinc-900 p-8 rounded-3xl shadow-sm border border-zinc-200 dark:border-zinc-800 mb-8">
+          <h3 class="text-xl font-bold text-primary dark:text-emerald-400 mb-2 flex items-center gap-2">
+            <i class="fa-solid fa-chart-line"></i> Relatórios das atividades</h3>
+          <p class="text-sm text-zinc-500 mb-6">Relatório diário de visitas e relatório mensal consolidados.</p>
+          <div id="cliente-relatorio-seletor" class="mb-4"></div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+            <label class="text-sm font-bold text-zinc-600 dark:text-zinc-300">Dia
+              <input type="date" id="relatorio-data" value="${hojeISO()}" class="input-modern w-full p-4 rounded-xl mt-2"></label>
+            <label class="text-sm font-bold text-zinc-600 dark:text-zinc-300">Mês
+              <input type="month" id="relatorio-mes" value="${mesISO()}" class="input-modern w-full p-4 rounded-xl mt-2"></label>
+          </div>
+          <div class="flex flex-wrap gap-3 mb-6">
+            <button onclick="carregarRelatorioCliente('diario')" class="bg-primary text-white font-bold px-5 py-3 rounded-xl">Relatório diário</button>
+            <button onclick="carregarRelatorioCliente('mensal')" class="bg-primary text-white font-bold px-5 py-3 rounded-xl">Relatório mensal</button>
+            <button onclick="gerarRelatorioClientePDF()" class="bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-200 font-bold px-5 py-3 rounded-xl">
+              <i class="fa-solid fa-file-pdf"></i> Gerar PDF</button>
+          </div>
+          <div id="relatorio-cliente-resultado" class="space-y-3"></div>
+        </div>`;
+      pai.appendChild(sec);
+    }
+  }
+
+  function aplicarMenuPerfis() {
+    for (const [id, classes] of Object.entries(CLASSES_MENU)) {
+      const el = document.getElementById(id);
+      if (el) el.className = el.className.replace(/^aba-menu [^ ]+(?: [^ ]+)*? sidebar-link/, `aba-menu ${classes} sidebar-link`);
+    }
+    document.querySelectorAll('.aba-menu').forEach((a) => {
+      a.style.display = a.classList.contains(perfil()) ? 'flex' : 'none';
+    });
+  }
+
+  // ---------- Usuários: novos perfis + vínculo do cliente ----------
+  let usuarioGrupoEditandoId = null;
+  function injetarUsuariosGrupo() {
+    const sel = document.getElementById('u_perfil');
+    if (sel && !sel.querySelector('option[value="veterinaria"]')) {
+      sel.innerHTML = `
+        <option value="operacional">Operacional</option>
+        <option value="falcoeiro">Falcoeiro</option>
+        <option value="veterinaria">Veterinária</option>
+        <option value="supervisao">Supervisão</option>
+        <option value="cliente">Cliente</option>
+        <option value="adm">ADM</option>`;
+    }
+    if (sel && !document.getElementById('u_cliente_id')) {
+      const wrap = document.createElement('div');
+      wrap.id = 'u-cliente-wrap';
+      wrap.className = 'hidden mb-6';
+      wrap.innerHTML = `<label class="block text-sm font-bold text-zinc-600 dark:text-zinc-300 mb-2">Cliente vinculado</label>
+        <select id="u_cliente_id" class="input-modern w-full p-4 rounded-xl"></select>`;
+      sel.closest('.grid')?.after(wrap);
+      sel.addEventListener('change', atualizarSeletorClienteUsuario);
+    }
+    atualizarSeletorClienteUsuario();
+  }
+  function atualizarSeletorClienteUsuario() {
+    const selPerfil = document.getElementById('u_perfil');
+    const wrap = document.getElementById('u-cliente-wrap');
+    const selCliente = document.getElementById('u_cliente_id');
+    if (!selPerfil || !wrap || !selCliente) return;
+    wrap.classList.toggle('hidden', selPerfil.value !== 'cliente');
+    const atual = selCliente.value;
+    selCliente.innerHTML = '<option value="">-- Selecione o cliente --</option>' + (glob.cli || [])
+      .map((c) => `<option value="${c.id}">${esc2(c.nome_fantasia || c.nome_razao_social)}</option>`).join('');
+    if (atual) selCliente.value = atual;
+  }
+  const carregarUsuariosGrupoOriginal = window.carregarUsuarios;
+  window.carregarUsuarios = async function () {
+    if (!ehAdm2()) return;
+    injetarUsuariosGrupo();
+    const { ok, j } = await api2('/usuarios');
+    if (ok) { glob.usu = j.usuarios || []; rendUsuarios(); }
+    atualizarSeletorClienteUsuario();
+  };
+  const editarUsuarioOriginal = window.editarUsuario;
+  window.editarUsuario = function (id) {
+    usuarioGrupoEditandoId = id;
+    editarUsuarioOriginal(id);
+    const u = (glob.usu || []).find((x) => x.id === id);
+    if (u) {
+      document.getElementById('u_perfil').value = u.perfil || 'operacional';
+      atualizarSeletorClienteUsuario();
+      const sel = document.getElementById('u_cliente_id');
+      if (sel && u.cliente_id) sel.value = String(u.cliente_id);
+    }
+  };
+  window.salvarUsuario = async function () {
+    const nome = document.getElementById('u_nome').value.trim();
+    const email = document.getElementById('u_email').value.trim();
+    const senha = document.getElementById('u_senha').value;
+    const perfilNovo = document.getElementById('u_perfil').value;
+    const clienteId = document.getElementById('u_cliente_id')?.value || null;
+    if (!nome || !email) { showToast('Informe nome e e-mail.', 'erro'); return; }
+    if (perfilNovo === 'cliente' && !clienteId) { showToast('Vincule o acesso a um cliente.', 'erro'); return; }
+    if (!usuarioGrupoEditandoId && senha.length < 8) { showToast('A senha precisa ter pelo menos 8 caracteres.', 'erro'); return; }
+    if (usuarioGrupoEditandoId && senha && senha.length < 8) { showToast('A nova senha precisa ter pelo menos 8 caracteres.', 'erro'); return; }
+    const corpo = { nome, email, perfil: perfilNovo, cliente_id: clienteId ? Number(clienteId) : null,
+      ...(senha ? { senha } : {}) };
+    const { ok, j } = usuarioGrupoEditandoId
+      ? await post2(`/usuarios/${usuarioGrupoEditandoId}`, corpo, 'PUT')
+      : await post2('/usuarios', corpo);
+    if (!ok) { showToast(j.msg || 'Erro ao salvar usuário.', 'erro'); return; }
+    showToast(usuarioGrupoEditandoId ? 'Acesso atualizado!' : 'Acesso criado!');
+    usuarioGrupoEditandoId = null;
+    ['u_nome', 'u_email', 'u_senha'].forEach((id) => { document.getElementById(id).value = ''; });
+    await carregarUsuarios();
+  };
+
+  // ---------- Plantel clínico: consultas, protocolos, modelos, solicitações ----------
+  let consultaEditandoId = null;
+  let modeloEditandoId = null;
+  function opcoesAves(selId) {
+    const sel = document.getElementById(selId);
+    if (!sel) return;
+    const atual = sel.value;
+    sel.innerHTML = '<option value="">-- Selecione a ave --</option>' + (glob.ave || [])
+      .map((a) => `<option value="${a.id}">${esc2(a.nome)}${a.especie ? ` (${esc2(a.especie)})` : ''}</option>`).join('');
+    if (atual) sel.value = atual;
+  }
+  function injetarPlantelGrupo() {
+    const plantel = document.getElementById('tab-plantel');
+    if (!plantel || document.getElementById('secao-clinica-grupo')) return;
+    const sec = document.createElement('div');
+    sec.id = 'secao-clinica-grupo';
+    sec.className = 'space-y-8 mt-8';
+    sec.innerHTML = `
+      <div class="bg-white dark:bg-zinc-900 p-8 rounded-3xl shadow-sm border border-zinc-200 dark:border-zinc-800">
+        <h3 class="text-xl font-bold text-primary dark:text-emerald-400 mb-6 flex items-center gap-2">
+          <i class="fa-solid fa-stethoscope"></i> Consultas e histórico da ave</h3>
+        <div id="form-consulta-grupo" class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+          <select id="consulta_ave_id" class="input-modern w-full p-4 rounded-xl"></select>
+          <input type="datetime-local" id="consulta_data" class="input-modern w-full p-4 rounded-xl">
+          <input type="text" id="consulta_motivo" placeholder="Motivo (ex.: revisão trimestral)" class="input-modern w-full p-4 rounded-xl">
+          <input type="number" id="consulta_peso" placeholder="Peso (g)" class="input-modern w-full p-4 rounded-xl">
+          <input type="text" id="consulta_status" placeholder="Status clínico" class="input-modern w-full p-4 rounded-xl">
+          <label class="text-sm font-bold text-zinc-600 dark:text-zinc-300">Próxima revisão
+            <input type="date" id="consulta_proxima" class="input-modern w-full p-4 rounded-xl mt-2"></label>
+          <textarea id="consulta_observacoes" placeholder="Observações" class="input-modern w-full p-4 rounded-xl"></textarea>
+          <textarea id="consulta_constatacoes" placeholder="Constatações" class="input-modern w-full p-4 rounded-xl"></textarea>
+        </div>
+        <button id="btn-salvar-consulta" onclick="salvarConsulta()" class="w-full bg-primary text-white font-bold py-4 rounded-xl mb-6">
+          Registrar consulta</button>
+        <div class="flex flex-wrap gap-3 mb-4">
+          <select id="historico_ave_id" class="input-modern p-4 rounded-xl flex-1"></select>
+          <button onclick="carregarHistoricoAve()" class="bg-zinc-100 dark:bg-zinc-800 font-bold px-5 py-3 rounded-xl">Linha do tempo</button>
+        </div>
+        <div id="lista-consultas" class="space-y-3"></div>
+        <div id="historico-ave" class="space-y-3 mt-6"></div>
+      </div>
+
+      <div class="bg-white dark:bg-zinc-900 p-8 rounded-3xl shadow-sm border border-zinc-200 dark:border-zinc-800">
+        <h3 class="text-xl font-bold text-primary dark:text-emerald-400 mb-6 flex items-center gap-2">
+          <i class="fa-solid fa-syringe"></i> Vacinas e revisões</h3>
+        <div id="form-protocolo-grupo" class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+          <select id="protocolo_ave_id" class="input-modern w-full p-4 rounded-xl"></select>
+          <select id="protocolo_tipo" class="input-modern w-full p-4 rounded-xl">
+            <option value="revisao">Revisão</option><option value="vacina">Vacina</option></select>
+          <input type="text" id="protocolo_nome" placeholder="Nome (ex.: revisão trimestral)" class="input-modern w-full p-4 rounded-xl">
+          <input type="date" id="protocolo_data" class="input-modern w-full p-4 rounded-xl">
+          <input type="number" id="protocolo_intervalo" placeholder="Repetir a cada (meses)" class="input-modern w-full p-4 rounded-xl">
+          <input type="text" id="protocolo_obs" placeholder="Observações" class="input-modern w-full p-4 rounded-xl">
+        </div>
+        <button id="btn-salvar-protocolo" onclick="salvarProtocoloSaude()" class="w-full bg-primary text-white font-bold py-4 rounded-xl mb-6">
+          Programar vacina/revisão</button>
+        <div id="lista-protocolos" class="space-y-3"></div>
+      </div>
+
+      <div class="bg-white dark:bg-zinc-900 p-8 rounded-3xl shadow-sm border border-zinc-200 dark:border-zinc-800">
+        <h3 class="text-xl font-bold text-primary dark:text-emerald-400 mb-6 flex items-center gap-2">
+          <i class="fa-solid fa-file-lines"></i> Modelos de receita e documentos</h3>
+        <p class="text-sm text-zinc-500 mb-4">Variáveis: {{ave.nome}}, {{ave.especie}}, {{ave.anilha}},
+          {{empresa.nome}}, {{consulta.motivo}}, {{consulta.constatacoes}}, {{data}}, {{responsavel}}.</p>
+        <div id="form-modelo-grupo" class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+          <input type="text" id="modelo_nome" placeholder="Nome do modelo" class="input-modern w-full p-4 rounded-xl">
+          <select id="modelo_tipo" class="input-modern w-full p-4 rounded-xl">
+            <option value="receituario">Receituário</option><option value="documento">Documento</option></select>
+          <textarea id="modelo_conteudo" placeholder="Texto do modelo" class="input-modern w-full p-4 rounded-xl md:col-span-2"></textarea>
+        </div>
+        <button id="btn-salvar-modelo" onclick="salvarModeloDocumento()" class="w-full bg-primary text-white font-bold py-4 rounded-xl mb-6">
+          Salvar modelo</button>
+        <div id="lista-modelos" class="space-y-3"></div>
+        <pre id="documento-gerado" class="hidden whitespace-pre-wrap text-sm bg-zinc-50 dark:bg-zinc-800 p-4 rounded-xl mt-4"></pre>
+      </div>
+
+      <div id="secao-solicitacoes" class="bg-white dark:bg-zinc-900 p-8 rounded-3xl shadow-sm border border-zinc-200 dark:border-zinc-800">
+        <h3 class="text-xl font-bold text-primary dark:text-emerald-400 mb-6 flex items-center gap-2">
+          <i class="fa-solid fa-clock-rotate-left"></i> Solicitações de alteração após 24h</h3>
+        <div id="lista-solicitacoes" class="space-y-3"></div>
+      </div>`;
+    plantel.appendChild(sec);
+    const somenteLeitura = !podeClinica();
+    ['form-consulta-grupo', 'btn-salvar-consulta', 'form-protocolo-grupo',
+      'btn-salvar-protocolo', 'form-modelo-grupo', 'btn-salvar-modelo'].forEach((id) => {
+      document.getElementById(id)?.classList.toggle('hidden', somenteLeitura);
+    });
+    document.getElementById('secao-solicitacoes')?.classList.toggle('hidden', !podeClinica());
+    ['consulta_ave_id', 'historico_ave_id', 'protocolo_ave_id'].forEach(opcoesAves);
+  }
+
+  window.carregarConsultas = async function () {
+    if (!['adm', 'falcoeiro', 'veterinaria'].includes(perfil())) return;
+    const { ok, j } = await api2('/consultas');
+    if (ok) { glob.consultas = j.consultas || []; rendConsultas(); }
+  };
+  window.rendConsultas = function () {
+    const c = document.getElementById('lista-consultas');
+    if (!c) return;
+    const l = glob.consultas || [];
+    c.innerHTML = l.length ? l.map((x) => {
+      const ave = (glob.ave || []).find((a) => a.id === x.ave_id);
+      return `<div class="p-4 rounded-2xl border border-zinc-200 dark:border-zinc-800">
+        <div class="flex justify-between gap-3">
+          <div><b>${esc2(ave ? ave.nome : 'Ave')}</b> · ${esc2(x.motivo || 'Consulta')}
+            <span class="block text-xs text-zinc-500">${dataBR(x.data_consulta)} · ${esc2(x.status_clinico || '')} ${x.peso ? `· ${x.peso}g` : ''}</span>
+            <span class="block text-sm text-zinc-600 dark:text-zinc-300 mt-2">${esc2(x.constatacoes || x.observacoes || '')}</span></div>
+          <div class="flex gap-1 shrink-0">
+            <button onclick="abrirAnexos('consulta', ${x.id})" title="Laudos e exames" class="w-8 h-8 rounded-full text-zinc-400 hover:text-blue-600"><i class="fa-solid fa-paperclip"></i></button>
+            ${podeClinica() ? `<button onclick="editarConsulta(${x.id})" title="Editar" class="w-8 h-8 rounded-full text-zinc-400 hover:text-blue-600"><i class="fa-solid fa-pen"></i></button>
+            <button onclick="solicitarAlteracao('consulta', ${x.id})" title="Solicitar alteração após 24h" class="w-8 h-8 rounded-full text-zinc-400 hover:text-amber-600"><i class="fa-solid fa-clock-rotate-left"></i></button>` : ''}
+          </div>
+        </div></div>`;
+    }).join('') : '<div class="text-sm text-zinc-500">Nenhuma consulta registrada.</div>';
+  };
+  window.salvarConsulta = async function () {
+    const corpo = {
+      ave_id: Number(document.getElementById('consulta_ave_id').value) || null,
+      data_consulta: document.getElementById('consulta_data').value || null,
+      motivo: document.getElementById('consulta_motivo').value.trim(),
+      peso: document.getElementById('consulta_peso').value || null,
+      status_clinico: document.getElementById('consulta_status').value.trim(),
+      proxima_revisao: document.getElementById('consulta_proxima').value || null,
+      observacoes: document.getElementById('consulta_observacoes').value.trim(),
+      constatacoes: document.getElementById('consulta_constatacoes').value.trim(),
+    };
+    if (!corpo.ave_id) { showToast('Selecione a ave.', 'erro'); return; }
+    const { ok, j } = consultaEditandoId
+      ? await post2(`/consultas/${consultaEditandoId}`, corpo, 'PUT')
+      : await post2('/consultas', corpo);
+    if (!ok) {
+      showToast(j.msg || 'Erro ao salvar consulta.', 'erro');
+      if (j.precisa_solicitar && consultaEditandoId) solicitarAlteracao('consulta', consultaEditandoId);
+      return;
+    }
+    consultaEditandoId = null;
+    document.getElementById('btn-salvar-consulta').innerText = 'Registrar consulta';
+    showToast('Consulta registrada no histórico da ave.');
+    await Promise.all([carregarConsultas(), carregarProtocolosSaude(), carregarAves()]);
+  };
+  window.editarConsulta = function (id) {
+    const x = (glob.consultas || []).find((c) => c.id === id);
+    if (!x) return;
+    consultaEditandoId = id;
+    document.getElementById('consulta_ave_id').value = String(x.ave_id);
+    document.getElementById('consulta_data').value = x.data_consulta ? String(x.data_consulta).slice(0, 16) : '';
+    document.getElementById('consulta_motivo').value = x.motivo || '';
+    document.getElementById('consulta_peso').value = x.peso || '';
+    document.getElementById('consulta_status').value = x.status_clinico || '';
+    document.getElementById('consulta_proxima').value = x.proxima_revisao ? String(x.proxima_revisao).slice(0, 10) : '';
+    document.getElementById('consulta_observacoes').value = x.observacoes || '';
+    document.getElementById('consulta_constatacoes').value = x.constatacoes || '';
+    document.getElementById('btn-salvar-consulta').innerText = 'Salvar alterações da consulta';
+    document.getElementById('secao-clinica-grupo').scrollIntoView({ behavior: 'smooth' });
+  };
+  window.carregarHistoricoAve = async function () {
+    const aveId = document.getElementById('historico_ave_id').value;
+    const caixa = document.getElementById('historico-ave');
+    if (!aveId) { showToast('Selecione a ave.', 'erro'); return; }
+    const { ok, j } = await api2(`/aves/${aveId}/historico`);
+    if (!ok) { showToast(j.msg || 'Erro ao carregar histórico.', 'erro'); return; }
+    glob.historicoAve = j;
+    caixa.innerHTML = `<h4 class="font-bold">Linha do tempo de ${esc2(j.ave.nome)}</h4>` + (j.eventos.length
+      ? j.eventos.map((e) => `<div class="p-3 rounded-xl bg-zinc-50 dark:bg-zinc-800 text-sm">
+          <b>${esc2(e.tipo)}</b> · ${dataBR(e.data)} ·
+          ${esc2(e.registro.motivo || e.registro.nome || e.registro.nome_arquivo || e.registro.diagnostico || '')}
+        </div>`).join('')
+      : '<div class="text-sm text-zinc-500">Sem eventos no histórico.</div>');
+  };
+
+  window.solicitarAlteracao = async function (entidade, id) {
+    const motivo = prompt('Motivo da solicitação de alteração:');
+    if (motivo === null) return;
+    const { ok, j } = await post2('/solicitacoes-alteracao', { entidade, entidade_id: id, motivo });
+    if (!ok) { showToast(j.msg || 'Erro ao solicitar.', 'erro'); return; }
+    showToast('Solicitação enviada ao ADM.');
+    await carregarSolicitacoes();
+  };
+  window.carregarSolicitacoes = async function () {
+    if (!podeClinica()) return;
+    const { ok, j } = await api2('/solicitacoes-alteracao');
+    if (ok) { glob.solicitacoes = j.solicitacoes || []; rendSolicitacoes(); }
+  };
+  window.rendSolicitacoes = function () {
+    const c = document.getElementById('lista-solicitacoes');
+    if (!c) return;
+    const l = glob.solicitacoes || [];
+    c.innerHTML = l.length ? l.map((s) => `
+      <div class="p-4 rounded-2xl border border-zinc-200 dark:border-zinc-800 flex justify-between gap-3">
+        <div><b>${esc2(s.entidade)} #${s.entidade_id}</b> · ${esc2(s.status)}
+          <span class="block text-xs text-zinc-500">${esc2(s.solicitante_nome || '')} · ${dataBR(s.criado_em)} · ${esc2(s.motivo || '')}</span></div>
+        ${ehAdm2() && s.status === 'pendente' ? `<div class="flex gap-2 shrink-0">
+          <button onclick="decidirSolicitacao(${s.id}, 'aprovada')" class="bg-emerald-600 text-white font-bold px-4 py-2 rounded-xl">Aprovar</button>
+          <button onclick="decidirSolicitacao(${s.id}, 'recusada')" class="bg-zinc-100 dark:bg-zinc-800 font-bold px-4 py-2 rounded-xl">Recusar</button>
+        </div>` : ''}
+      </div>`).join('') : '<div class="text-sm text-zinc-500">Nenhuma solicitação.</div>';
+  };
+  window.decidirSolicitacao = async function (id, decisao) {
+    const { ok, j } = await post2(`/solicitacoes-alteracao/${id}/decidir`, { decisao }, 'PUT');
+    if (!ok) { showToast(j.msg || 'Erro ao decidir.', 'erro'); return; }
+    showToast(decisao === 'aprovada' ? 'Alteração liberada por 24h.' : 'Solicitação recusada.');
+    await Promise.all([carregarSolicitacoes(), carregarNotificacoesGrupo()]);
+  };
+
+  window.carregarProtocolosSaude = async function () {
+    if (!['adm', 'supervisao', 'falcoeiro', 'veterinaria'].includes(perfil())) return;
+    const { ok, j } = await api2('/protocolos-saude');
+    if (ok) { glob.protocolos = j.protocolos || []; rendProtocolosSaude(); }
+  };
+  window.rendProtocolosSaude = function () {
+    const c = document.getElementById('lista-protocolos');
+    if (!c) return;
+    const l = glob.protocolos || [];
+    c.innerHTML = l.length ? l.map((p) => `
+      <div class="p-4 rounded-2xl border ${p.vencida ? 'border-red-300 bg-red-50 dark:bg-red-900/20' : 'border-zinc-200 dark:border-zinc-800'} flex justify-between gap-3">
+        <div><b>${p.tipo === 'vacina' ? 'Vacina' : 'Revisão'}: ${esc2(p.nome)}</b> · ${esc2(p.ave_nome || '')}
+          <span class="block text-xs text-zinc-500">Prevista ${dataBR(p.data_prevista)} · ${esc2(p.status)}
+          ${p.vencida ? '· vencida' : p.proxima ? `· em ${p.dias_para_vencer} dia(s)` : ''}
+          ${p.intervalo_meses ? `· repete a cada ${p.intervalo_meses} mês(es)` : ''}</span></div>
+        ${podeClinica() && p.status === 'pendente'
+          ? `<button onclick="concluirProtocoloSaude(${p.id})" class="bg-emerald-600 text-white font-bold px-4 py-2 rounded-xl shrink-0">Concluir</button>` : ''}
+      </div>`).join('') : '<div class="text-sm text-zinc-500">Nenhuma vacina/revisão programada.</div>';
+  };
+  window.salvarProtocoloSaude = async function () {
+    const corpo = {
+      ave_id: Number(document.getElementById('protocolo_ave_id').value) || null,
+      tipo: document.getElementById('protocolo_tipo').value,
+      nome: document.getElementById('protocolo_nome').value.trim(),
+      data_prevista: document.getElementById('protocolo_data').value,
+      intervalo_meses: document.getElementById('protocolo_intervalo').value || null,
+      observacoes: document.getElementById('protocolo_obs').value.trim(),
+    };
+    if (!corpo.ave_id || !corpo.nome || !corpo.data_prevista) {
+      showToast('Informe ave, nome e data prevista.', 'erro'); return;
+    }
+    const { ok, j } = await post2('/protocolos-saude', corpo);
+    if (!ok) { showToast(j.msg || 'Erro ao programar.', 'erro'); return; }
+    showToast('Vacina/revisão programada.');
+    await Promise.all([carregarProtocolosSaude(), carregarNotificacoesGrupo()]);
+  };
+  window.concluirProtocoloSaude = async function (id) {
+    const { ok, j } = await post2(`/protocolos-saude/${id}/concluir`, { data_realizada: hojeISO() });
+    if (!ok) { showToast(j.msg || 'Erro ao concluir.', 'erro'); return; }
+    showToast(j.proximo ? 'Concluído e próximo compromisso agendado.' : 'Concluído.');
+    await Promise.all([carregarProtocolosSaude(), carregarNotificacoesGrupo()]);
+  };
+
+  window.carregarModelosDocumentos = async function () {
+    if (!['adm', 'falcoeiro', 'veterinaria'].includes(perfil())) return;
+    const { ok, j } = await api2('/modelos-documentos');
+    if (ok) { glob.modelos = j.modelos || []; rendModelosDocumentos(); }
+  };
+  window.rendModelosDocumentos = function () {
+    const c = document.getElementById('lista-modelos');
+    if (!c) return;
+    const l = glob.modelos || [];
+    c.innerHTML = l.length ? l.map((m) => `
+      <div class="p-4 rounded-2xl border border-zinc-200 dark:border-zinc-800">
+        <div class="flex justify-between gap-3">
+          <div><b>${esc2(m.nome)}</b> <span class="text-xs text-zinc-500">${esc2(m.tipo)}</span>
+            <span class="block text-sm text-zinc-500 mt-1">${esc2(String(m.conteudo).slice(0, 140))}</span></div>
+          <div class="flex gap-1 shrink-0">
+            <button onclick="gerarDocumentoModelo(${m.id})" title="Gerar documento" class="w-8 h-8 rounded-full text-zinc-400 hover:text-emerald-600"><i class="fa-solid fa-file-pdf"></i></button>
+            ${podeClinica() ? `<button onclick="editarModeloDocumento(${m.id})" title="Editar" class="w-8 h-8 rounded-full text-zinc-400 hover:text-blue-600"><i class="fa-solid fa-pen"></i></button>
+            <button onclick="excluirModeloDocumento(${m.id})" title="Excluir" class="w-8 h-8 rounded-full text-zinc-400 hover:text-red-600"><i class="fa-solid fa-trash-can"></i></button>` : ''}
+          </div>
+        </div></div>`).join('') : '<div class="text-sm text-zinc-500">Nenhum modelo salvo.</div>';
+  };
+  window.salvarModeloDocumento = async function () {
+    const corpo = {
+      nome: document.getElementById('modelo_nome').value.trim(),
+      tipo: document.getElementById('modelo_tipo').value,
+      conteudo: document.getElementById('modelo_conteudo').value.trim(),
+    };
+    if (!corpo.nome || !corpo.conteudo) { showToast('Informe nome e conteúdo.', 'erro'); return; }
+    const { ok, j } = modeloEditandoId
+      ? await post2(`/modelos-documentos/${modeloEditandoId}`, corpo, 'PUT')
+      : await post2('/modelos-documentos', corpo);
+    if (!ok) { showToast(j.msg || 'Erro ao salvar modelo.', 'erro'); return; }
+    modeloEditandoId = null;
+    showToast('Modelo salvo.');
+    await carregarModelosDocumentos();
+  };
+  window.editarModeloDocumento = function (id) {
+    const m = (glob.modelos || []).find((x) => x.id === id);
+    if (!m) return;
+    modeloEditandoId = id;
+    document.getElementById('modelo_nome').value = m.nome || '';
+    document.getElementById('modelo_tipo').value = m.tipo || 'receituario';
+    document.getElementById('modelo_conteudo').value = m.conteudo || '';
+  };
+  window.excluirModeloDocumento = async function (id) {
+    if (!confirm('Excluir este modelo?')) return;
+    const { ok, j } = await api2(`/modelos-documentos/${id}`, { method: 'DELETE' });
+    if (!ok) { showToast(j.msg || 'Erro ao excluir.', 'erro'); return; }
+    await carregarModelosDocumentos();
+  };
+  function baixarPdfBase64(base64, nome) {
+    const a = document.createElement('a');
+    a.href = `data:application/pdf;base64,${base64}`;
+    a.download = nome;
+    a.click();
+  }
+  window.gerarDocumentoModelo = async function (id) {
+    const aveId = document.getElementById('historico_ave_id')?.value
+      || document.getElementById('consulta_ave_id')?.value || null;
+    const { ok, j } = await post2(`/modelos-documentos/${id}/gerar`, { ave_id: aveId ? Number(aveId) : null });
+    if (!ok) { showToast(j.msg || 'Erro ao gerar documento.', 'erro'); return; }
+    const caixa = document.getElementById('documento-gerado');
+    caixa.textContent = j.documento.texto;
+    caixa.classList.remove('hidden');
+    baixarPdfBase64(j.documento.pdf_base64, `${j.documento.nome}.pdf`);
+    showToast('Documento gerado em PDF.');
+  };
+
+  // Anexos da consulta com categoria (laudo de medicamento/veterinária/exames).
+  let anexoGrupoContexto = null;
+  const abrirAnexosOriginal = window.abrirAnexos;
+  window.abrirAnexos = function (entidade, entidadeId) {
+    anexoGrupoContexto = entidade && entidadeId ? { entidade, entidadeId } : null;
+    abrirAnexosOriginal(entidade, entidadeId);
+    const seletor = document.getElementById('anexos-seletor');
+    if (seletor && entidade === 'consulta' && !document.getElementById('anexo-categoria')) {
+      seletor.innerHTML = `<label class="block font-bold text-zinc-700 dark:text-zinc-300 mb-2 text-sm">Tipo do anexo</label>
+        <select id="anexo-categoria" class="input-modern w-full p-3 rounded-xl">
+          <option value="laudo_veterinaria">Laudo da veterinária</option>
+          <option value="laudo_medicamento">Laudo do medicamento</option>
+          <option value="exames">Exames</option>
+          <option value="outro">Outro</option>
+        </select>`;
+    }
+  };
+  const enviarAnexoOriginal = window.enviarAnexo;
+  window.enviarAnexo = async function () {
+    if (!anexoGrupoContexto || anexoGrupoContexto.entidade !== 'consulta') {
+      return enviarAnexoOriginal();
+    }
+    const input = document.getElementById('anexo-arquivo');
+    const file = input.files[0];
+    if (!file) { showToast('Selecione um arquivo.', 'erro'); return; }
+    if (file.size > 5 * 1024 * 1024) { showToast('Arquivo muito grande (máximo de 5 MB).', 'erro'); return; }
+    const conteudo = await new Promise((resolve, reject) => {
+      const r = new FileReader(); r.onload = () => resolve(r.result); r.onerror = reject;
+      r.readAsDataURL(file);
+    });
+    const { ok, j } = await post2('/anexos', {
+      entidade: 'consulta', entidade_id: anexoGrupoContexto.entidadeId,
+      nome_arquivo: file.name, tipo_mime: file.type || 'application/octet-stream',
+      conteudo_base64: conteudo,
+      categoria: document.getElementById('anexo-categoria')?.value || 'outro',
+    });
+    if (!ok) { showToast(j.msg || 'Erro ao enviar anexo.', 'erro'); return; }
+    input.value = '';
+    showToast('Anexo da consulta salvo!');
+    abrirAnexos('consulta', anexoGrupoContexto.entidadeId);
+  };
+
+  // ---------- Relatórios diário/mensal e área do cliente ----------
+  let relatorioAtual = null;
+  function rendRelatorio(relatorio) {
+    relatorioAtual = relatorio;
+    const caixa = document.getElementById('relatorio-cliente-resultado');
+    if (!caixa) return;
+    caixa.innerHTML = `
+      <div class="grid grid-cols-3 gap-3 text-center">
+        <div class="p-4 rounded-2xl bg-zinc-50 dark:bg-zinc-800"><b class="text-2xl">${relatorio.totais.visitas}</b><span class="block text-xs text-zinc-500">visitas</span></div>
+        <div class="p-4 rounded-2xl bg-zinc-50 dark:bg-zinc-800"><b class="text-2xl">${relatorio.totais.interacoes}</b><span class="block text-xs text-zinc-500">interações</span></div>
+        <div class="p-4 rounded-2xl bg-zinc-50 dark:bg-zinc-800"><b class="text-2xl">${relatorio.totais.capturas}</b><span class="block text-xs text-zinc-500">capturas</span></div>
+      </div>
+      <h4 class="font-bold">${relatorio.tipo === 'diario' ? 'Relatório diário' : 'Relatório mensal'} — ${esc2(relatorio.cliente.nome)}</h4>
+      ${relatorio.visitas.length ? relatorio.visitas.map((v) => `
+        <div class="p-4 rounded-2xl border border-zinc-200 dark:border-zinc-800">
+          <b>${dataBR(v.data_visita)}</b> · ${esc2(v.ave || 'Ave não informada')}
+          <span class="block text-sm text-zinc-600 dark:text-zinc-300">${esc2(v.observacoes || 'Sem observações.')}</span>
+          <span class="block text-xs text-zinc-500">${v.qtd_interacoes || 0} interações · ${v.qtd_capturas || 0} capturas</span>
+        </div>`).join('') : '<div class="text-sm text-zinc-500">Nenhuma visita no período.</div>'}`;
+  }
+  window.carregarRelatorioCliente = async function (tipo) {
+    const data = document.getElementById('relatorio-data')?.value || hojeISO();
+    const mes = document.getElementById('relatorio-mes')?.value || mesISO();
+    let rota;
+    if (perfil() === 'cliente') {
+      rota = `/cliente/relatorios/${tipo}?${tipo === 'diario' ? `data=${data}` : `mes=${mes}`}`;
+    } else {
+      const clienteId = document.getElementById('relatorio-cliente-id')?.value;
+      if (!clienteId) { showToast('Selecione o cliente do relatório.', 'erro'); return; }
+      rota = `/relatorios/visitas/${tipo}?cliente_id=${clienteId}&${tipo === 'diario' ? `data=${data}` : `mes=${mes}`}`;
+    }
+    const { ok, j } = await api2(rota);
+    if (!ok) { showToast(j.msg || 'Erro ao carregar relatório.', 'erro'); return; }
+    rendRelatorio(j.relatorio);
+  };
+  window.gerarRelatorioClientePDF = function () {
+    if (!relatorioAtual) { showToast('Carregue um relatório primeiro.', 'erro'); return; }
+    const { jsPDF } = window.jspdf;
+    const doc = new jsPDF();
+    let y = 24;
+    doc.setFont('helvetica', 'bold'); doc.setFontSize(16);
+    doc.text(relatorioAtual.tipo === 'diario' ? 'Relatório Diário de Visitas' : 'Relatório Mensal de Visitas', 20, y); y += 10;
+    doc.setFontSize(11); doc.setFont('helvetica', 'normal');
+    doc.text(`Cliente: ${relatorioAtual.cliente.nome}`, 20, y); y += 8;
+    doc.text(`Visitas: ${relatorioAtual.totais.visitas} | Interações: ${relatorioAtual.totais.interacoes} | Capturas: ${relatorioAtual.totais.capturas}`, 20, y); y += 12;
+    for (const v of relatorioAtual.visitas) {
+      const linhas = doc.splitTextToSize(
+        `${dataBR(v.data_visita)} - ${v.ave || ''}: ${v.observacoes || ''} (${v.qtd_interacoes || 0} interações, ${v.qtd_capturas || 0} capturas)`, 170);
+      if (y + linhas.length * 6 > 280) { doc.addPage(); y = 20; }
+      doc.text(linhas, 20, y); y += linhas.length * 6 + 4;
+    }
+    window.open(doc.output('bloburl'), '_blank');
+    showToast('PDF do relatório gerado.');
+  };
+  function injetarRelatoriosOperacao() {
+    const operacao = document.getElementById('tab-operacao');
+    if (!operacao || document.getElementById('secao-relatorios-operacao')) return;
+    if (!['adm', 'supervisao'].includes(perfil())) return;
+    const sec = document.createElement('div');
+    sec.id = 'secao-relatorios-operacao';
+    sec.className = 'bg-white dark:bg-zinc-900 p-8 rounded-3xl shadow-sm border border-zinc-200 dark:border-zinc-800 mb-8';
+    sec.innerHTML = `
+      <h3 class="text-xl font-bold text-primary dark:text-emerald-400 mb-4">Relatórios de visitas por cliente</h3>
+      <p class="text-sm text-zinc-500 mb-4">Use a aba Relatórios do Cliente para ver o diário e o mensal consolidados e gerar o PDF.</p>
+      <button onclick="showTab('tab-cliente')" class="bg-primary text-white font-bold px-5 py-3 rounded-xl">Abrir relatórios</button>`;
+    operacao.appendChild(sec);
+  }
+  function atualizarSeletorRelatorio() {
+    const caixa = document.getElementById('cliente-relatorio-seletor');
+    if (!caixa) return;
+    if (perfil() === 'cliente') { caixa.innerHTML = ''; return; }
+    const atual = document.getElementById('relatorio-cliente-id')?.value;
+    caixa.innerHTML = `<label class="text-sm font-bold text-zinc-600 dark:text-zinc-300">Cliente
+      <select id="relatorio-cliente-id" class="input-modern w-full p-4 rounded-xl mt-2">
+        <option value="">-- Selecione o cliente --</option>
+        ${(glob.cli || []).map((c) => `<option value="${c.id}">${esc2(c.nome_fantasia || c.nome_razao_social)}</option>`).join('')}
+      </select></label>`;
+    if (atual) document.getElementById('relatorio-cliente-id').value = atual;
+  }
+
+  // ---------- Propostas: enviar e converter; contratos: duração/alerta ----------
+  window.enviarProposta = async function (id) {
+    const { ok, j } = await post2(`/propostas/${id}/enviar`, {});
+    if (!ok) { showToast(j.msg || 'Erro ao enviar proposta.', 'erro'); return; }
+    if (j.pdf_base64) baixarPdfBase64(j.pdf_base64, `proposta-${id}.pdf`);
+    showToast(j.msg || (j.enviado ? 'Proposta enviada.' : 'PDF gerado.'), j.enviado ? 'sucesso' : 'info');
+    await carregarPropostas();
+  };
+  window.converterPropostaContrato = async function (id) {
+    const inicio = prompt('Data de início do contrato (AAAA-MM-DD):', hojeISO());
+    if (inicio === null) return;
+    const fimPadrao = new Date(`${inicio}T12:00:00`);
+    fimPadrao.setFullYear(fimPadrao.getFullYear() + 1);
+    const fim = prompt('Data de fim do contrato (AAAA-MM-DD):', fimPadrao.toISOString().slice(0, 10));
+    if (fim === null) return;
+    const { ok, j } = await post2(`/propostas/${id}/converter-contrato`, {
+      data_inicio: inicio, data_fim: fim,
+    });
+    if (!ok) { showToast(j.msg || 'Erro ao converter proposta.', 'erro'); return; }
+    showToast('Proposta aprovada e contrato criado.');
+    await Promise.all([carregarPropostas(), carregarContratos(), carregarNotificacoesGrupo()]);
+    showTab('tab-contratos');
+  };
+  const rendPropOriginal = window.rendProp;
+  window.rendProp = function () {
+    rendPropOriginal();
+    const lista = document.getElementById('lista-propostas');
+    if (!lista) return;
+    const propostas = glob.propostas || [];
+    [...lista.children].forEach((card, i) => {
+      const p = propostas[i];
+      if (!p || card.querySelector('.acoes-proposta-grupo')) return;
+      const acoes = document.createElement('div');
+      acoes.className = 'acoes-proposta-grupo flex flex-wrap gap-2 mt-4';
+      acoes.innerHTML = `
+        <button onclick="enviarProposta(${p.id})" class="bg-primary text-white text-xs font-bold px-4 py-2 rounded-xl">
+          <i class="fa-solid fa-paper-plane"></i> Enviar proposta</button>
+        ${p.contrato_id
+          ? '<span class="text-xs font-bold text-emerald-600 px-3 py-2">Contrato criado</span>'
+          : `<button onclick="converterPropostaContrato(${p.id})" class="bg-zinc-100 dark:bg-zinc-800 text-xs font-bold px-4 py-2 rounded-xl">
+              <i class="fa-solid fa-file-signature"></i> Aprovar e virar contrato</button>`}
+        ${p.envio_status ? `<span class="text-xs text-zinc-500 px-2 py-2">Envio: ${esc2(p.envio_status)}</span>` : ''}`;
+      card.appendChild(acoes);
+    });
+  };
+  const rendContOriginal = window.rendCont;
+  window.rendCont = function () {
+    rendContOriginal();
+    const lista = document.getElementById('lista-contratos');
+    if (!lista) return;
+    const contratos = glob.cont || [];
+    [...lista.children].forEach((card, i) => {
+      const c = contratos[i];
+      if (!c || card.querySelector('.duracao-contrato-grupo')) return;
+      const info = document.createElement('div');
+      info.className = 'duracao-contrato-grupo mt-3 text-xs font-bold ' +
+        (c.vencido ? 'text-red-600' : c.alerta_vencimento ? 'text-amber-600' : 'text-zinc-500');
+      info.innerText = `${dataBR(c.data_inicio)} até ${dataBR(c.data_fim)}` +
+        (c.duracao_dias !== null && c.duracao_dias !== undefined ? ` · ${c.duracao_dias} dias` : '') +
+        (c.dias_restantes !== null && c.dias_restantes !== undefined
+          ? (c.dias_restantes < 0 ? ` · vencido há ${Math.abs(c.dias_restantes)} dia(s)` : ` · faltam ${c.dias_restantes} dia(s)`)
+          : '');
+      card.appendChild(info);
+    });
+  };
+
+  // ---------- Notificações consolidadas do backend ----------
+  const notificacoesLidasGrupo = new Set();
+  window.carregarNotificacoesGrupo = async function () {
+    if (perfil() === 'cliente') { notificacoes = []; return; }
+    const { ok, j } = await api2('/notificacoes');
+    if (ok) notificacoes = (j.notificacoes || []).filter((n) => !notificacoesLidasGrupo.has(n.id));
+  };
+  window.renderNotificacoes = function () {
+    const list = document.getElementById('notif-list');
+    const empty = document.getElementById('notif-empty');
+    const badge = document.getElementById('notif-badge');
+    if (!list) return;
+    list.innerHTML = '';
+    if (!notificacoes.length) {
+      list.classList.add('hidden'); empty.classList.remove('hidden'); badge.classList.add('scale-0');
+    } else {
+      list.classList.remove('hidden'); empty.classList.add('hidden');
+      badge.innerText = notificacoes.length; badge.classList.remove('scale-0');
+      notificacoes.forEach((n) => {
+        list.innerHTML += `<div class="p-4 border-b border-zinc-100 dark:border-zinc-700 text-sm text-zinc-700 dark:text-zinc-300"><i class="fa-solid fa-circle-exclamation text-amber-500 mr-2"></i> ${esc2(n.texto)}</div>`;
+      });
+    }
+  };
+  window.limparNotificacoes = function () {
+    notificacoes.forEach((n) => notificacoesLidasGrupo.add(n.id));
+    notificacoes = [];
+    renderNotificacoes();
+    document.getElementById('notif-dropdown')?.classList.add('hidden');
+    showToast('Alertas marcados como lidos nesta sessão.');
+  };
+
+  // ---------- Entrada por perfil, sem carregar módulos proibidos ----------
+  function injetarTudoGrupo() {
+    injetarCliente();
+    aplicarMenuPerfis();
+    injetarUsuariosGrupo();
+    injetarPlantelGrupo();
+    injetarRelatoriosOperacao();
+    atualizarSeletorRelatorio();
+    ['consulta_ave_id', 'historico_ave_id', 'protocolo_ave_id'].forEach(opcoesAves);
+  }
+  const showTabGrupoOriginal = window.showTab;
+  window.showTab = function (id) {
+    const permitidas = ABAS_POR_PERFIL[perfil()] || ['tab-operacao', 'tab-perfil'];
+    const destino = permitidas.includes(id) ? id : permitidas[0];
+    showTabGrupoOriginal(destino);
+    injetarTudoGrupo();
+    if (destino === 'tab-plantel') {
+      carregarConsultas(); carregarProtocolosSaude(); carregarModelosDocumentos(); carregarSolicitacoes();
+    }
+    if (destino === 'tab-cliente') {
+      atualizarSeletorRelatorio();
+      if (perfil() === 'cliente') carregarRelatorioCliente('diario');
+    }
+    if (destino === 'tab-propostas') rendProp();
+    if (destino === 'tab-contratos') rendCont();
+    carregarNotificacoesGrupo().then(renderNotificacoes);
+  };
+  window.init = async function () {
+    injetarTudoGrupo();
+    document.getElementById('tela-login').classList.add('hidden');
+    document.getElementById('tela-login').classList.remove('flex');
+    document.getElementById('sistema-principal').classList.remove('hidden');
+    document.getElementById('sistema-principal').classList.add('flex');
+    aplicarMenuPerfis();
+    preencherPerfilUI();
+    carregarPrefs();
+    const inicial = { adm: 'tab-dashboard', supervisao: 'tab-operacao', operacional: 'tab-operacao',
+      falcoeiro: 'tab-operacao', veterinaria: 'tab-plantel', cliente: 'tab-cliente' }[perfil()] || 'tab-operacao';
+    showTab(inicial);
+    showToast('Sincronizando com a nuvem...');
+    await carregarEmpresa();
+    const p = perfil();
+    const tarefas = [];
+    if (['adm', 'supervisao', 'operacional', 'falcoeiro'].includes(p)) tarefas.push(carregarClientes());
+    if (['adm', 'supervisao', 'operacional', 'falcoeiro', 'veterinaria'].includes(p)) tarefas.push(carregarAves());
+    if (['adm', 'falcoeiro', 'veterinaria'].includes(p)) {
+      tarefas.push(carregarProntuarios(), carregarConsultas(), carregarProtocolosSaude(),
+        carregarModelosDocumentos(), carregarSolicitacoes());
+    }
+    if (['adm', 'supervisao', 'operacional', 'falcoeiro'].includes(p)) tarefas.push(carregarVisitas(), carregarAgenda());
+    if (p === 'adm') {
+      tarefas.push(carregarPropostas(), carregarContratos(), carregarFinanceiro(),
+        carregarUsuarios());
+    }
+    if (['adm', 'supervisao'].includes(p)) {
+      tarefas.push(carregarPDCA(), carregarEstoque(), carregarRetiradas(), carregarCompras());
+    }
+    await Promise.allSettled(tarefas);
+    injetarTudoGrupo();
+    if (typeof updDash === 'function' && p === 'adm') updDash();
+    if (p === 'veterinaria') {
+      document.querySelectorAll('.admin-only').forEach((el) => el.classList.add('hidden'));
+      document.getElementById('msg-vet')?.classList.remove('hidden');
+    }
+    await carregarNotificacoesGrupo();
+    renderNotificacoes();
+    if (p === 'cliente') await carregarRelatorioCliente('diario');
+  };
+  injetarTudoGrupo();
 })();
 </script>
 
